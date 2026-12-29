@@ -1,36 +1,34 @@
-import { Award, BatteryCharging, Cpu, ShieldCheck, Sun, Zap } from 'lucide-react';
+import { Compass, Cpu, Layers, Radio, Satellite, Wrench } from 'lucide-react';
+import { HOME_BRANDS, HOME_SOFTWARE } from '../data/landcoData';
 import { CharBlurReveal } from './TextAnimations';
 import './OpenBriefSections.css';
 
-const MARQUEE_ITEMS = [
-  { label: 'NABCEP Aligned Design', icon: Award },
-  { label: 'Tier-1 N-Type Modules', icon: Sun },
-  { label: 'ERCOT Grid Compliant', icon: Zap },
-  { label: 'LFP Battery Architecture', icon: BatteryCharging },
-  { label: '25-Year Output Spec', icon: ShieldCheck },
-  { label: 'Smart Load Telemetry', icon: Cpu },
-];
+const MARQUEE_ICONS = [Compass, Radio, Satellite, Wrench, Layers, Cpu];
 
 export function TrustMarquee() {
-  const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const combined = [...HOME_BRANDS, ...HOME_SOFTWARE, 'Erasmus Geobiz'];
+  const doubled = [...combined, ...combined];
 
   return (
     <section className="ec-page-wrap ec-marquee-section">
       <div className="ec-marquee-bar">
         <CharBlurReveal
           as="p"
-          text="Built around Texas solar standards, Tier-1 modules, and clear engineering benchmarks."
+          text="Markat e lidhura, programet profesionale GIS/CAD dhe bashkëpunimet e publikuara në faqen zyrtare."
           className="ec-marquee-label"
           slideY={6}
           staggerMs={10}
         />
 
-        <div className="ec-marquee-viewport" aria-label="Solar standards and certifications">
+        <div
+          className="ec-marquee-viewport"
+          aria-label="Markat dhe programet e përdorura nga Land & Co"
+        >
           <ul className="ec-marquee-track">
-            {doubled.map((item, idx) => {
-              const Icon = item.icon;
+            {doubled.map((label, idx) => {
+              const Icon = MARQUEE_ICONS[idx % MARQUEE_ICONS.length];
               return (
-                <li key={`${item.label}-${idx}`} className="ec-marquee-pill">
+                <li key={`${label}-${idx}`} className="ec-marquee-pill">
                   <span
                     style={{
                       width: 22,
@@ -45,7 +43,7 @@ export function TrustMarquee() {
                   >
                     <Icon size={12} strokeWidth={2.4} />
                   </span>
-                  <span>{item.label}</span>
+                  <span>{label}</span>
                 </li>
               );
             })}

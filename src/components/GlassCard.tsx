@@ -1,7 +1,16 @@
 import type { ReactNode } from 'react';
-import type { GlassFeatureHighlight } from '../data/siteData';
 import { EyebrowBadge } from './EyebrowBadge';
 import './ui.css';
+
+export interface GlassFeatureHighlight {
+  id: string;
+  eyebrow: string;
+  metric: string;
+  title: string;
+  description: string;
+  image: string;
+  tag: string;
+}
 
 interface GlassCardProps {
   children: ReactNode;
