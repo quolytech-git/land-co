@@ -26,7 +26,15 @@ export function PillButton({
 
   const inner = (
     <>
-      <span>{label}</span>
+      <span className="ec-pill__slot">
+        <span className="ec-pill__text ec-pill__text--primary">{label}</span>
+        <span
+          className="ec-pill__text ec-pill__text--clone"
+          aria-hidden="true"
+        >
+          {label}
+        </span>
+      </span>
       <span className="ec-pill__circle" aria-hidden="true">
         <span className="ec-pill__dot" />
       </span>

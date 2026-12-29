@@ -26,6 +26,31 @@
   transform: scale(0.98);
 }
 
+.ec-pill__slot {
+  position: relative;
+  display: inline-block;
+  height: 20px;
+  line-height: 20px;
+  overflow: hidden;
+}
+
+.ec-pill__text {
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ec-pill__text--clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.ec-pill:hover .ec-pill__text--primary,
+.ec-pill:hover .ec-pill__text--clone {
+  transform: translateY(-100%);
+}
+
 .ec-pill__circle {
   width: 32px;
   height: 32px;
