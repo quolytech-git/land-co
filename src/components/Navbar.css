@@ -39,6 +39,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  transition:
+    height 0.4s var(--ease-out-expo),
+    padding 0.4s var(--ease-out-expo),
+    gap 0.4s var(--ease-out-expo);
 }
 
 .ec-nav-shell--compact .ec-nav-bar {
@@ -72,7 +76,10 @@
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--ec-muted);
-  transition: color 0.2s var(--ease-framer);
+  transition:
+    color 0.2s var(--ease-framer),
+    padding 0.4s var(--ease-out-expo),
+    font-size 0.4s var(--ease-out-expo);
   white-space: nowrap;
 }
 

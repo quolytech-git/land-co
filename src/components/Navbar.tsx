@@ -22,28 +22,50 @@ export function Navbar() {
   const menuOpen = openDrawerPath === pathname;
 
   useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY;
+    // Distance travelled in the current direction. The navbar only changes
+    // state after a deliberate scroll, so small or smooth-scroll steps
+    // don't make it flicker between compact and full.
+    const TOGGLE_DISTANCE = 32;
+    let travel = 0;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const currentY = Math.max(window.scrollY, 0);
       const delta = currentY - lastScrollY.current;
+      lastScrollY.current = currentY;
 
       setIsScrolled(currentY > 18);
 
-      if (window.innerWidth <= 1140) {
+      if (window.innerWidth <= 1140 || currentY <= 110) {
+        travel = 0;
         setIsCompact(false);
-      } else if (currentY <= 110) {
-        setIsCompact(false);
-      } else if (delta > 5) {
-        setIsCompact(true);
-      } else if (delta < -5) {
-        setIsCompact(false);
+        return;
       }
 
-      lastScrollY.current = currentY;
+      if (delta === 0) return;
+      travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+
+      if (travel > TOGGLE_DISTANCE) {
+        setIsCompact(true);
+        setMegaOpen(false);
+      } else if (travel < -TOGGLE_DISTANCE) {
+        setIsCompact(false);
+      }
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
