@@ -6,7 +6,6 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
@@ -39,13 +38,10 @@ function ScrollToTop() {
   return null;
 }
 
-function AnimatedRoutes() {
-  const location = useLocation();
-
+function AppRoutes() {
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage />} />
+    <Routes>
+      <Route path="/" element={<HomePage />} />
         <Route path="/shtepi" element={<HomePage />} />
         <Route path="/sht%C3%ABpi" element={<HomePage />} />
 
@@ -78,9 +74,8 @@ function AnimatedRoutes() {
         <Route path="/pricing" element={<Navigate to="/sherbim-rrjeti" replace />} />
         <Route path="/contact" element={<Navigate to="/kontakt" replace />} />
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </AnimatePresence>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
@@ -92,7 +87,7 @@ export function App() {
       <ScrollToTop />
       <Navbar />
       <main>
-        <AnimatedRoutes />
+        <AppRoutes />
       </main>
       <Footer />
     </BrowserRouter>
