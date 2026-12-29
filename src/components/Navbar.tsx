@@ -8,12 +8,10 @@ import './Navbar.css';
 
 export function Navbar() {
   const { pathname } = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  const menuOpen = openPath === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -24,7 +22,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') setOpenPath(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -70,7 +68,7 @@ export function Navbar() {
           className={`ec-nav__toggle ${menuOpen ? 'ec-nav__toggle--open' : ''}`}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={() => setOpenPath((prev) => (prev === pathname ? null : pathname))}
         >
           <span className="ec-nav__bar" />
           <span className="ec-nav__bar" />

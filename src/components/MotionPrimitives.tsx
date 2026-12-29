@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
 
-export const FRAMER_EASE: [number, number, number, number] = [0.44, 0, 0.56, 1];
-export const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const FRAMER_EASE: [number, number, number, number] = [0.44, 0, 0.56, 1];
+const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface RevealProps extends HTMLMotionProps<'div'> {
   children: ReactNode;
