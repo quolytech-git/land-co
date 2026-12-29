@@ -1,0 +1,71 @@
+:root {
+  /* Ecovanta Framer Design Tokens */
+  --token-TC8ubVQNS: #0e0f0c;
+  --token-yNOXWCDW2: #5a5c55;
+  --token-MJZyCr6_g: #9a9c94;
+  --token-TQn420bGt: #ffffff;
+  --token-MPwE69ukB: rgba(255, 255, 255, 0.56);
+  --token-a3AUTQnDn: #ffffff;
+  --token-vT8jwltEC: #f3f3ef;
+  --token-ZlKvDO_yT: #eaeae4;
+  --token-LNnDfp1n2: #111210;
+  --token-L3Jta3x8j: #1c1d1a;
+  --token-omZXAAxSa: #e3e3dd;
+  --token-bhUQXWQkJ: rgba(255, 255, 255, 0.12);
+  --token-u0l9gMx4y: #c8f169;
+
+  /* Semantic Aliases */
+  --ec-ink: var(--token-TC8ubVQNS);
+  --ec-body: var(--token-yNOXWCDW2);
+  --ec-muted: var(--token-MJZyCr6_g);
+  --ec-white: var(--token-TQn420bGt);
+  --ec-white-muted: var(--token-MPwE69ukB);
+  --ec-white-82: rgba(255, 255, 255, 0.82);
+  --ec-bg: var(--token-a3AUTQnDn);
+  --ec-stone: var(--token-vT8jwltEC);
+  --ec-stone-hover: var(--token-ZlKvDO_yT);
+  --ec-dark: var(--token-LNnDfp1n2);
+  --ec-dark-elevated: var(--token-L3Jta3x8j);
+  --ec-border-light: var(--token-omZXAAxSa);
+  --ec-border-dark: var(--token-bhUQXWQkJ);
+  --ec-lime: var(--token-u0l9gMx4y);
+  --ec-lime-glow: rgba(200, 241, 105, 0.28);
+
+  /* Typography */
+  --font-display: 'InterDisplay', 'Inter Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion */
+  --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Radii & Layout */
+  --radius-hero: 28px;
+  --radius-card: 28px;
+  --radius-panel: 24px;
+  --radius-nav: 22px;
+  --radius-faq: 20px;
+  --radius-pill: 100px;
+
+  --max-width: 1400px;
+  --page-gutter: 20px;
+  --section-space: 112px;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --section-space: 84px;
+    --page-gutter: 16px;
+  }
+}
+
+@media (max-width: 809px) {
+  :root {
+    --section-space: 64px;
+    --page-gutter: 14px;
+    --radius-hero: 22px;
+    --radius-card: 22px;
+    --radius-panel: 20px;
+    --radius-nav: 18px;
+  }
+}
