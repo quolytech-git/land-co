@@ -253,8 +253,13 @@
 
 .ec-subfooter__legal {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
+  gap: 10px 20px;
+}
+
+.ec-subfooter__legal a {
+  white-space: nowrap;
 }
 
 .ec-subfooter__legal a:hover {
