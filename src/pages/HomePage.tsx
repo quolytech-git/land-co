@@ -33,6 +33,8 @@ import {
 } from '../components/MotionPrimitives';
 import { CtaBanner } from '../components/CtaBanner';
 import './HomePage.css';
+// Shared card styles (.ec-tone-card, .ec-contact-info-row) used below.
+import './Subpages.css';
 
 const GLASS_HIGHLIGHTS = [
   {
