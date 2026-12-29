@@ -130,7 +130,6 @@ export function SolarStoriesCarousel() {
                   <img
                     src={project.image}
                     alt={project.title}
-                    loading="lazy"
                   />
                   <div className="ec-story-slide__scrim" />
                   <div
