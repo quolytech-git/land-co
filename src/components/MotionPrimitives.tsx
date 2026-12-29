@@ -51,7 +51,6 @@ export function ScaleUpReveal({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.65, delay, ease: EXPO_EASE }}
-      style={{ willChange: 'transform, opacity' }}
       className={className}
       {...rest}
     >
@@ -109,7 +108,6 @@ export function StaggerItem({
           transition: { duration: 0.62, ease: EXPO_EASE },
         },
       }}
-      style={{ willChange: 'transform, opacity' }}
       className={className}
     >
       {children}
