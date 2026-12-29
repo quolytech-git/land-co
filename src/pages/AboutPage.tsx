@@ -1,9 +1,9 @@
 import { MEDIA } from '../data/media';
-import { ABOUT_VALUES } from '../data/siteData';
+import { ABOUT_CONTENT, EXTERNAL_LINKS } from '../data/landcoData';
+import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
-import { CheckList } from '../components/CheckList';
 import { CtaBanner } from '../components/CtaBanner';
 import { CharBlurReveal } from '../components/TextAnimations';
 import { PrinciplesAccordion } from '../components/PrinciplesAccordion';
@@ -17,39 +17,41 @@ import './HomePage.css';
 import './Subpages.css';
 
 export function AboutPage() {
+  usePageMeta('Rreth nesh | Land & Co sh.p.k.', ABOUT_CONTENT.history);
+
   return (
     <PageShell>
       {/* 1. HERO */}
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.aboutHero}
-            alt="Modern timber and glass home powered by solar"
+            src={MEDIA.architectureModern}
+            alt="Land & Co konsulencë dhe teknologji gjeodezike"
             className="ec-subhero__bg"
           />
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="ABOUT ECOVANTA" tone="dark" dot="lime" trigger="mount" />
+            <EyebrowBadge label="RRETH NESH" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
-              <span>Austin, Texas</span>
+              <span>Themeluar në 1996</span>
             </span>
           </div>
 
           <div className="ec-subhero__bottom">
             <TwoToneHeading
               as="h1"
-              lead="A Clearer Path"
-              muted="to Clean Energy"
-              italicWord="Clearer"
+              lead="Profili i kompanisë"
+              muted="Land&Co sh.p.k."
+              italicWord="kompanisë"
               tone="dark"
               trigger="mount"
             />
             <div className="ec-subhero__right">
               <CharBlurReveal
                 as="p"
-                text="Ecovanta brings thoughtful solar engineering, honest assessments, and attentive installation guidance to homeowners and businesses ready to take control of their energy future."
+                text={ABOUT_CONTENT.history}
                 className="ec-subhero__desc"
                 trigger="mount"
                 delay={0.2}
@@ -57,8 +59,8 @@ export function AboutPage() {
                 staggerMs={8}
               />
               <PillButton
-                label="Talk to Our Team"
-                to="/contact"
+                label="Shiko Projektet"
+                to="/projekte"
                 variant="light"
               />
             </div>
@@ -66,186 +68,174 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 2. OUR STORY + MISSION / VISION */}
+      {/* 2. HISTORIA DHE EKSPERIENCA INSTITUCIONALE */}
       <section className="ec-page-wrap ec-section">
         <div className="ec-inner">
           <Reveal>
             <div className="ec-approach-grid" style={{ marginBottom: 40 }}>
               <div>
-                <EyebrowBadge label="OUR STORY" tone="light" dot="ink" />
+                <EyebrowBadge label="HISTORIA DHE AKTIVITETI" tone="light" dot="ink" />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <TwoToneHeading
                   as="h2"
-                  lead="Making Solar"
-                  muted="Easier to Navigate"
+                  lead="Konsulencë ndërtimi dhe"
+                  muted="teknologji gjeopozicionimi"
+                  italicWord="gjeopozicionimi"
                 />
-                <p style={{ maxWidth: 640 }}>
-                  Too many property owners encounter confusing proposals,
-                  inflated savings promises, and high-pressure timelines. We
-                  founded Ecovanta to replace guesswork with plain-language
-                  planning, careful site evaluation, and support that stays with
-                  you well beyond commissioning.
-                </p>
+                <p style={{ maxWidth: 680 }}>{ABOUT_CONTENT.history}</p>
+                <div
+                  style={{
+                    padding: '16px 20px',
+                    borderRadius: 16,
+                    backgroundColor: 'var(--ec-stone)',
+                    borderLeft: '3px solid var(--ec-lime)',
+                    fontSize: 14,
+                    color: 'var(--ec-body)',
+                  }}
+                >
+                  <strong>Shënim mbi formulimin historik:</strong>{' '}
+                  {ABOUT_CONTENT.historicalNote}
+                </div>
               </div>
             </div>
           </Reveal>
 
           <StaggerGrid className="ec-grid-2">
             <StaggerItem>
-              <article className="ec-tone-card ec-tone-card--dark">
-                <EyebrowBadge label="OUR MISSION" tone="dark" dot="lime" />
+              <article className="ec-tone-card ec-tone-card--dark" style={{ height: '100%' }}>
+                <EyebrowBadge label="EKSPERIENCA INSTITUCIONALE" tone="dark" dot="lime" />
                 <h3 style={{ color: 'var(--ec-white)' }}>
-                  Informed decisions, clearly planned.
+                  Projekte kombëtare dhe ndërkombëtare
                 </h3>
-                <p style={{ color: 'var(--ec-white-muted)' }}>
-                  Equip every homeowner and facility manager with transparent
-                  modeling, realistic output numbers, and hardware built for
-                  decades of reliable performance.
+                <p style={{ color: 'var(--ec-white-82)' }}>
+                  {ABOUT_CONTENT.institutionalExperience}
                 </p>
               </article>
             </StaggerItem>
 
             <StaggerItem>
-              <article className="ec-tone-card ec-tone-card--lime">
-                <EyebrowBadge label="OUR VISION" tone="light" dot="ink" />
+              <article className="ec-tone-card ec-tone-card--lime" style={{ height: '100%' }}>
+                <EyebrowBadge label="INSTITUCIONE DHE KLIENTË" tone="light" dot="ink" />
                 <h3 style={{ color: 'var(--ec-ink)' }}>
-                  Clean energy that’s easier to access.
+                  Ente publike, GIS dhe infrastrukturë rrugore
                 </h3>
-                <p style={{ color: 'rgba(14, 15, 12, 0.78)' }}>
-                  Neighborhoods and workplaces powered by practical rooftop
-                  solar and storage architectures tailored to real architecture
-                  and everyday consumption.
-                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {ABOUT_CONTENT.institutionalPartners.map((partner) => (
+                    <span
+                      key={partner}
+                      style={{
+                        padding: '8px 14px',
+                        borderRadius: 100,
+                        backgroundColor: 'rgba(14, 15, 12, 0.08)',
+                        fontWeight: 600,
+                        fontSize: 13,
+                        color: 'var(--ec-ink)',
+                      }}
+                    >
+                      {partner}
+                    </span>
+                  ))}
+                </div>
               </article>
             </StaggerItem>
           </StaggerGrid>
         </div>
       </section>
 
-      {/* 3. OUR VALUES */}
+      {/* 3. CERTIFIKIMET E DEKLARUARA NË WEBSITE */}
       <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
         <div className="ec-inner">
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="OUR VALUES" tone="light" dot="ink" />
+                <EyebrowBadge label="CERTIFIKIMET E DEKLARUARA" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
-                  lead="What Guides"
-                  muted="Every Conversation"
+                  lead="Standardet ISO dhe"
+                  muted="aktivitetet e mbuluara"
+                  italicWord="aktivitetet"
                 />
               </div>
             </div>
           </Reveal>
 
-          <StaggerGrid className="ec-grid-4">
-            {ABOUT_VALUES.map((val) => {
-              const isDark = val.variant === 'dark';
-              return (
-                <StaggerItem key={val.number}>
-                  <article
-                    className={`ec-benefit-card ec-benefit-card--${val.variant}`}
-                  >
-                    <div className="ec-benefit-card__top">
-                      <span className="ec-benefit-card__num">{val.number}</span>
-                      <span
-                        className="ec-benefit-card__dot"
-                        style={{ backgroundColor: 'var(--ec-lime)' }}
-                      />
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <h4>{val.title}</h4>
-                      <p
-                        style={{
-                          fontSize: 14,
-                          lineHeight: 1.55,
-                          color: isDark
-                            ? 'var(--ec-white-muted)'
+          <StaggerGrid className="ec-grid-3">
+            {ABOUT_CONTENT.certifications.map((cert, idx) => (
+              <StaggerItem key={cert.standard}>
+                <article
+                  className={`ec-benefit-card ec-benefit-card--${
+                    idx === 1 ? 'dark' : 'stone'
+                  }`}
+                  style={{ height: '100%', minHeight: 220 }}
+                >
+                  <div className="ec-benefit-card__top">
+                    <span className="ec-benefit-card__num">0{idx + 1}</span>
+                    <span
+                      className="ec-benefit-card__dot"
+                      style={{ backgroundColor: 'var(--ec-lime)' }}
+                    />
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <h4>{cert.standard}</h4>
+                    <p
+                      style={{
+                        fontSize: 14,
+                        lineHeight: 1.6,
+                        color:
+                          idx === 1
+                            ? 'var(--ec-white-82)'
                             : 'var(--ec-body)',
-                        }}
-                      >
-                        {val.description}
-                      </p>
-                    </div>
-                  </article>
-                </StaggerItem>
-              );
-            })}
+                      }}
+                    >
+                      {cert.scope}
+                    </p>
+                  </div>
+                </article>
+              </StaggerItem>
+            ))}
           </StaggerGrid>
+
+          <Reveal delay={0.1}>
+            <div
+              style={{
+                marginTop: 20,
+                padding: '18px 22px',
+                borderRadius: 18,
+                backgroundColor: 'var(--ec-stone)',
+                border: '1px solid var(--ec-border-light)',
+                fontSize: 14,
+                color: 'var(--ec-body)',
+              }}
+            >
+              <strong>Shënim verifikimi:</strong>{' '}
+              {ABOUT_CONTENT.certificationsCaveat}{' '}
+              <a
+                href={`${EXTERNAL_LINKS.officialSite}rreth_nesh`}
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: 'underline', color: 'var(--ec-ink)' }}
+              >
+                Burimi: landcoal.com/rreth_nesh
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. WHAT YOU CAN EXPECT */}
-      <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
-        <Reveal>
-          <div className="ec-split-card">
-            <div className="ec-split-card__media">
-              <img
-                src={MEDIA.serviceResidential}
-                alt="Residential solar array craftsmanship"
-                className="ec-split-card__img"
-                loading="lazy"
-              />
-              <div className="ec-split-card__pill ec-glass-dark">
-                <span className="ec-pulse-dot" />
-                <span>Dedicated Texas Engineering Review</span>
-              </div>
-            </div>
-
-            <div className="ec-split-card__left">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                <EyebrowBadge
-                  label="WHAT YOU CAN EXPECT"
-                  tone="light"
-                  dot="ink"
-                />
-                <TwoToneHeading
-                  as="h2"
-                  lead="Straightforward advice,"
-                  muted="from day one."
-                />
-                <p>
-                  Every step—from initial bill review to utility permission to
-                  operate—follows clear milestones with one accountable point of
-                  contact.
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                <CheckList
-                  items={[
-                    'Conservative, site-specific energy output modeling',
-                    'Itemized equipment, permitting, and timeline breakdowns',
-                    'Clean roof work and respectful on-site installation',
-                    'Post-install monitoring walkthrough and ongoing care',
-                  ]}
-                />
-                <div>
-                  <PillButton
-                    label="Contact Ecovanta"
-                    to="/contact"
-                    variant="dark"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 5. PRINCIPLES ACCORDION */}
+      {/* 4. PRINCIPLES ACCORDION */}
       <PrinciplesAccordion />
 
-      {/* 6. NEXT STEPS CTA BANNER */}
+      {/* 5. CTA BANNER */}
       <CtaBanner
-        image={MEDIA.heroHome}
-        eyebrow="NEXT STEPS"
-        headingLead="Let’s Find the Right"
-        headingMuted="Starting Point"
-        description="Have questions about your roof, shading, or timeline? Start with a relaxed introductory conversation."
-        ctaLabel="Contact Ecovanta"
-        ctaTo="/contact"
+        image={MEDIA.civilEngineeringRoad}
+        eyebrow="KONTAKT"
+        headingLead="Keni pyetje për projekte"
+        headingMuted="ose certifikimet tona?"
+        italicWord="projekte"
+        description="Kontaktoni ekipin e Land & Co sh.p.k. për konfirmimin e dokumentacionit dhe shërbimeve."
+        ctaLabel="Na kontaktoni"
+        ctaTo="/kontakt"
       />
     </PageShell>
   );
