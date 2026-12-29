@@ -59,6 +59,9 @@ export function Navbar() {
 
   const isRouteActive = (path: string) => {
     if (path === '/') return pathname === '/' || pathname === '/shtepi';
+    if (path === '/produkte-lasertech' && pathname === '/produkte-topcon') {
+      return true;
+    }
     return pathname === path || pathname.startsWith(`${path}/`);
   };
 
