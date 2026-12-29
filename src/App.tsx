@@ -141,14 +141,14 @@ export function App() {
       <ScrollProgressBar />
       <ScrollManager introReady={introReady} />
       <Navbar />
-      <main>
-        <IntroReadyContext.Provider value={introReady}>
+      <IntroReadyContext.Provider value={introReady}>
+        <main>
           <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
             <AppRoutes />
           </Suspense>
-        </IntroReadyContext.Provider>
-      </main>
-      <Footer />
+        </main>
+        <Footer />
+      </IntroReadyContext.Provider>
     </BrowserRouter>
   );
 }

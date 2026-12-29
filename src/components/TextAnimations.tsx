@@ -57,7 +57,7 @@ export function CharBlurReveal({
               {...(trigger === 'mount'
                 ? { animate: introReady ? { opacity: 1, y: 0 } : undefined }
                 : {
-                    whileInView: { opacity: 1, y: 0 },
+                    whileInView: introReady ? { opacity: 1, y: 0 } : undefined,
                     viewport: { once: true, amount: 0.2 },
                   })}
               transition={{
@@ -145,7 +145,7 @@ export function WordSplitHeading({
                     animate: introReady ? { opacity: 1, y: 0 } : undefined,
                   }
                 : {
-                    whileInView: { opacity: 1, y: 0 },
+                    whileInView: introReady ? { opacity: 1, y: 0 } : undefined,
                     viewport: { once: true, amount: 0.2 },
                   })}
               transition={{

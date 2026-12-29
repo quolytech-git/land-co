@@ -5,6 +5,7 @@ import {
   useTransform,
   type HTMLMotionProps,
 } from 'framer-motion';
+import { useIntroReady } from '../utils/introReady';
 
 const FRAMER_EASE: [number, number, number, number] = [0.44, 0, 0.56, 1];
 const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -22,10 +23,11 @@ export function Reveal({
   className = '',
   ...rest
 }: RevealProps) {
+  const introReady = useIntroReady();
   return (
     <motion.div
       initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileInView={introReady ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.58, delay, ease: EXPO_EASE }}
       className={className}
@@ -45,10 +47,13 @@ export function ScaleUpReveal({
   className = '',
   ...rest
 }: RevealProps) {
+  const introReady = useIntroReady();
   return (
     <motion.div
       initial={{ opacity: 0, y: 64, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      whileInView={
+        introReady ? { opacity: 1, y: 0, scale: 1 } : undefined
+      }
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.65, delay, ease: EXPO_EASE }}
       className={className}
@@ -70,10 +75,11 @@ export function StaggerGrid({
   className = '',
   stagger = 0.09,
 }: StaggerGridProps) {
+  const introReady = useIntroReady();
   return (
     <motion.div
       initial="hidden"
-      whileInView="visible"
+      whileInView={introReady ? 'visible' : undefined}
       viewport={{ once: true, amount: 0.12 }}
       variants={{
         hidden: {},
