@@ -42,42 +42,43 @@ export function CharBlurReveal({
       {words.map((word, wordIdx) => {
         const chars = Array.from(word);
         return (
-          <span
-            key={`${word}-${wordIdx}`}
-            style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
-            aria-hidden="true"
-          >
-            {chars.map((char, charIdx) => {
-              const charDelay = delay + runningIndex * effectiveStep;
-              runningIndex += 1;
-              return (
-                <motion.span
-                  key={`${char}-${charIdx}`}
-                  style={{ display: 'inline-block', willChange: 'transform, opacity, filter' }}
-                  initial={{
-                    opacity: 0.001,
-                    filter: 'blur(4px)',
-                    y: slideY,
-                  }}
-                  {...(trigger === 'mount'
-                    ? {
-                        animate: { opacity: 1, filter: 'blur(0px)', y: 0 },
-                      }
-                    : {
-                        whileInView: { opacity: 1, filter: 'blur(0px)', y: 0 },
-                        viewport: { once: true, amount: 0.2 },
-                      })}
-                  transition={{
-                    duration: 0.42,
-                    delay: charDelay,
-                    ease: EXPO_EASE,
-                  }}
-                >
-                  {char}
-                </motion.span>
-              );
-            })}
-            {wordIdx < words.length - 1 ? '\u00A0' : null}
+          <span key={`${word}-${wordIdx}`} aria-hidden="true">
+            <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+              {chars.map((char, charIdx) => {
+                const charDelay = delay + runningIndex * effectiveStep;
+                runningIndex += 1;
+                return (
+                  <motion.span
+                    key={`${char}-${charIdx}`}
+                    style={{
+                      display: 'inline-block',
+                      willChange: 'transform, opacity, filter',
+                    }}
+                    initial={{
+                      opacity: 0.001,
+                      filter: 'blur(4px)',
+                      y: slideY,
+                    }}
+                    {...(trigger === 'mount'
+                      ? {
+                          animate: { opacity: 1, filter: 'blur(0px)', y: 0 },
+                        }
+                      : {
+                          whileInView: { opacity: 1, filter: 'blur(0px)', y: 0 },
+                          viewport: { once: true, amount: 0.2 },
+                        })}
+                    transition={{
+                      duration: 0.42,
+                      delay: charDelay,
+                      ease: EXPO_EASE,
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                );
+              })}
+            </span>
+            {wordIdx < words.length - 1 ? ' ' : ''}
           </span>
         );
       })}
