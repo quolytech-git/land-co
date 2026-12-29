@@ -8,37 +8,37 @@ import { CharBlurReveal } from './TextAnimations';
 import { ScaleUpReveal } from './MotionPrimitives';
 import './OpenBriefSections.css';
 
-const IMPACT_METRICS = [
+const TECHNICAL_SPECS = [
   {
-    id: 'savings',
-    number: '$14.2M',
-    label: 'Projected Customer Value',
-    tag: '25-Year Lifecycle Model',
+    id: 'rtk',
+    number: '1–2 cm',
+    label: 'Saktësia RTK (SATNET)',
+    tag: 'SATNET LIVE ALBANIA',
     detail:
-      'Cumulative electricity cost offset modeled conservatively across Texas residential and commercial solar arrays.',
+      'Pozicionim në kohë reale RTK me saktësi të deklaruar 1–2 cm në plan dhe lartësi (DGPS: 20–50 cm), protokollet CMR, CMR+, DGPS, RTCM 2.3 dhe RTCM 3.0.',
   },
   {
-    id: 'efficiency',
-    number: '97%',
-    label: 'Daytime Peak Alignment',
-    tag: 'Smart Orientation',
+    id: 'uav',
+    number: '2–5 cm',
+    label: 'Rezolucion UAV / Ortofoto',
+    tag: 'UAV / HARTOGRAFI',
     detail:
-      'South-west and dual-plane layouts calibrated to match afternoon air-conditioning and commercial facility demand.',
+      'Imazhe ajrore me rezolucion 2–5 cm, ortofoto 3D dhe modele të terrenit, përfshirë skanimin me dron dhe vizitat virtuale 3D (Net Castle 2016).',
   },
   {
-    id: 'horizon',
-    number: '25 yrs',
-    label: 'Linear Output Warranty',
-    tag: 'Tier-1 N-Type Hardware',
+    id: 'geoid',
+    number: '0.2–0.3 mm/km',
+    label: 'Modelim lokal i gjeoidit',
+    tag: 'SHËRBIM RRJETI (HISTORIK)',
     detail:
-      'Every module is backed by verified manufacturer linear performance specs and clean roof-penetration workmanship.',
+      'Faqja Shërbim Rrjeti përmend modelim lokal të gjeoidit me nivelim me precizion 0.2–0.3 mm/km. Informacioni historik nuk duhet marrë si gjendje aktuale pa konfirmim teknik.',
   },
 ];
 
 export function ImpactShowcase() {
-  const [activeId, setActiveId] = useState(IMPACT_METRICS[0].id);
+  const [activeId, setActiveId] = useState(TECHNICAL_SPECS[0].id);
   const active =
-    IMPACT_METRICS.find((item) => item.id === activeId) ?? IMPACT_METRICS[0];
+    TECHNICAL_SPECS.find((item) => item.id === activeId) ?? TECHNICAL_SPECS[0];
 
   return (
     <section
@@ -48,8 +48,8 @@ export function ImpactShowcase() {
       <ScaleUpReveal>
         <div className="ec-impact-box">
           <img
-            src={MEDIA.smartHomeSolar}
-            alt="Architectural Texas home with integrated matte black solar panels"
+            src={MEDIA.gnssRtkSurveyor}
+            alt="Matje gjeodezike GNSS RTK në terren"
             className="ec-impact-box__bg"
             loading="lazy"
           />
@@ -57,17 +57,17 @@ export function ImpactShowcase() {
 
           <div className="ec-impact-top">
             <div className="ec-impact-top__left">
-              <EyebrowBadge label="MEASURABLE IMPACT" tone="dark" dot="lime" />
+              <EyebrowBadge label="SPECIFIKIME TEKNIKE" tone="dark" dot="lime" />
               <TwoToneHeading
                 as="h2"
-                lead="Solar performance with"
-                muted="lasting architectural impact"
-                italicWord="impact"
+                lead="Parametra të deklaruar"
+                muted="në gjeodezi dhe hartografi"
+                italicWord="deklaruar"
                 tone="dark"
               />
               <CharBlurReveal
                 as="p"
-                text="Select a metric below to inspect how Ecovanta models lifecycle savings, daytime offset, and panel longevity."
+                text="Zgjidhni një parametër më poshtë për të parë detajet e deklaruara në faqet publike të Land & Co."
                 slideY={8}
                 staggerMs={10}
               />
@@ -113,9 +113,9 @@ export function ImpactShowcase() {
           <div
             className="ec-impact-metrics"
             role="tablist"
-            aria-label="Impact metrics"
+            aria-label="Specifikimet teknike të deklaruara"
           >
-            {IMPACT_METRICS.map((item) => {
+            {TECHNICAL_SPECS.map((item) => {
               const isActive = item.id === activeId;
               return (
                 <button

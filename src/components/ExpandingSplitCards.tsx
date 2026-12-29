@@ -11,24 +11,24 @@ import './EvermindCards.css';
 
 const SPLIT_CARDS = [
   {
-    id: 'residential',
-    eyebrow: 'FOR HOMEOWNERS',
-    title: 'Residential Rooftop Solar',
-    metric: '6 – 14 kW Arrays',
+    id: 'engineering',
+    eyebrow: 'SEKTORI I INXHINIERISË',
+    title: 'Konsulencë, Projektim & Supervizim',
+    metric: 'Inxhinieri • Energji • Prona',
     summary:
-      'Low-profile matte black panels mapped to your roof pitch, tree shade, and evening usage.',
-    image: MEDIA.serviceResidential,
-    to: '/services/residential-solar',
+      'Inxhinieri civile, rrugë, hidroteknikë, instalime fotovoltaike, regjistrim pasurish, kolaudim, monitorim sizmik dhe studime gjeoteknike.',
+    image: MEDIA.civilEngineeringRoad,
+    to: '/projekte',
   },
   {
-    id: 'commercial',
-    eyebrow: 'FOR BUSINESSES',
-    title: 'Commercial & Storage Systems',
-    metric: '25 – 250+ kW Scale',
+    id: 'geodesy',
+    eyebrow: 'TEKNOLOGJI GJEOPOZICIONIMI',
+    title: 'Rrjeti SATNET & Instrumente GNSS',
+    metric: 'RTK 1–2 cm • LaserTech • Topcon',
     summary:
-      'Engineered warehouse and facility arrays built around daytime operational load profiles.',
-    image: MEDIA.serviceCommercial,
-    to: '/services/commercial-solar',
+      'Akses profesional në rrjetin CORS përmes SATNET, imazhe ajrore UAV 2–5 cm dhe furnizim me instrumente elektronike profesionale.',
+    image: MEDIA.gnssRtkSurveyor,
+    to: '/satnet',
   },
 ];
 
@@ -44,18 +44,18 @@ export function ExpandingSplitCards() {
         <Reveal>
           <div className="ec-section-head">
             <div className="ec-section-head__left">
-              <EyebrowBadge label="PROPERTY PATHS" tone="light" dot="ink" />
+              <EyebrowBadge label="DY SEKTORËT KRYESORË" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
-                lead="Built for Homes"
-                muted="and Commercial Scale"
-                italicWord="Commercial"
+                lead="Inxhinieri ndërtimi dhe"
+                muted="teknologji gjeodezike"
+                italicWord="gjeodezike"
               />
             </div>
             <div className="ec-section-head__right">
               <CharBlurReveal
                 as="p"
-                text="Hover either path to inspect how Ecovanta adapts architectural design from family roofs to commercial facilities."
+                text="Land & Co kombinon konsulencën e projektimin e ndërtimit me tregtimin e instrumenteve profesionale dhe rrjetin SATNET."
                 slideY={8}
                 staggerMs={9}
               />
