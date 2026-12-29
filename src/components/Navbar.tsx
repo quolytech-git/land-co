@@ -204,7 +204,12 @@ export function Navbar() {
               style={{ overflow: 'hidden' }}
             >
               <div className="ec-nav-mega__col">
-                <EyebrowBadge label="SOLAR SERVICES" tone="light" dot="ink" />
+                <EyebrowBadge
+                  label="SOLAR SERVICES"
+                  tone="light"
+                  dot="ink"
+                  trigger="mount"
+                />
                 <div className="ec-nav-mega__list">
                   {SERVICES.map((srv) => (
                     <Link
@@ -239,7 +244,12 @@ export function Navbar() {
 
               <div className="ec-nav-mega__col">
                 <div className="ec-nav-mega__stories-head">
-                  <EyebrowBadge label="FEATURED WORK" tone="light" dot="ink" />
+                  <EyebrowBadge
+                    label="FEATURED WORK"
+                    tone="light"
+                    dot="ink"
+                    trigger="mount"
+                  />
                   <Link
                     to="/projects"
                     onClick={() => setMegaOpen(false)}
