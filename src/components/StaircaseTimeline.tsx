@@ -1,38 +1,35 @@
 import { motion } from 'framer-motion';
+import { SATNET_DATA } from '../data/landcoData';
 import { EyebrowBadge } from './EyebrowBadge';
 import { TwoToneHeading } from './TwoToneHeading';
 import { CharBlurReveal } from './TextAnimations';
 import { ScaleUpReveal } from './MotionPrimitives';
 import './OpenBriefSections.css';
 
-const STAIRCASE_STEPS = [
+const STEPS = [
   {
     index: '01',
-    days: 'DAYS 0–5',
-    title: 'Survey & Shade Audit',
-    description:
-      'Review historical utility bills, inspect roof framing, and model seasonal sun paths for your property.',
+    tag: 'KËRKESA',
+    title: 'Plotësimi i kërkesës',
+    description: SATNET_DATA.formWorkflow[0],
   },
   {
     index: '02',
-    days: 'DAYS 6–15',
-    title: 'Engineering & Permits',
-    description:
-      'Finalize structural drawings, submit municipal permits, and prepare HOA or utility review packages.',
+    tag: 'KONFIRMIMI',
+    title: 'Informacioni i aksesit',
+    description: SATNET_DATA.formWorkflow[1],
   },
   {
     index: '03',
-    days: 'DAYS 16–20',
-    title: 'Clean Installation',
-    description:
-      'Certified crews mount matte-black panels, tidy conduit routing, and optional LFP battery hardware.',
+    tag: 'KONFIGURIMI',
+    title: 'Marrësi GNSS',
+    description: SATNET_DATA.formWorkflow[2],
   },
   {
     index: '04',
-    days: 'DAYS 21–30',
-    title: 'PTO & Smart Monitoring',
-    description:
-      'Complete final inspection, utility Permission to Operate, and a clear live monitoring handover.',
+    tag: 'PËRDORIMI',
+    title: 'Testim & Shërbim',
+    description: SATNET_DATA.formWorkflow[3],
   },
 ];
 
@@ -57,27 +54,27 @@ export function StaircaseTimeline() {
             }}
           >
             <EyebrowBadge
-              label="THE FIRST THIRTY DAYS"
+              label="RRJEDHA E REGJISTRIMIT SATNET"
               tone="dark"
               dot="lime"
             />
             <TwoToneHeading
               as="h2"
-              lead="The first thirty days"
-              muted="from survey to switch-on"
-              italicWord="thirty"
+              lead="Katër hapa për akses"
+              muted="në rrjetin SATNET GNSS"
+              italicWord="akses"
               tone="dark"
             />
             <CharBlurReveal
               as="p"
-              text="A structured staircase roadmap keeps every engineering review, permit filing, and installation milestone predictable."
+              text="Rrjedha e përshkruar nga faqja publike e SATNET Live Albania — nga kërkesa te konfigurimi i marrësit GNSS."
               slideY={8}
               staggerMs={10}
             />
           </div>
 
           <div className="ec-stair-grid">
-            {STAIRCASE_STEPS.map((step, i) => (
+            {STEPS.map((step, i) => (
               <motion.article
                 key={step.index}
                 initial={{ opacity: 0, y: 42 }}
@@ -100,7 +97,7 @@ export function StaircaseTimeline() {
                     }}
                   />
                   <span>
-                    {step.index} — {step.days}
+                    {step.index} — {step.tag}
                   </span>
                 </div>
                 <h4 style={{ color: 'var(--ec-white)' }}>{step.title}</h4>

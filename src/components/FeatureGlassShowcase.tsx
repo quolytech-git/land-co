@@ -9,7 +9,7 @@ import { Reveal, ScaleUpReveal } from './MotionPrimitives';
 import './EvermindCards.css';
 
 interface FeaturePoint {
-  id: 'shading' | 'gauge' | 'battery' | 'clarity';
+  id: 'satnet' | 'uav' | 'monitoring' | 'instruments';
   title: string;
   description: string;
   backdrop: string;
@@ -17,32 +17,32 @@ interface FeaturePoint {
 
 const FEATURE_POINTS: FeaturePoint[] = [
   {
-    id: 'shading',
-    title: 'Site-Specific Shading Analysis',
+    id: 'satnet',
+    title: 'Rrjeti GNSS SATNET Live Albania',
     description:
-      'Every roof plane is modeled against Texas sun angles, oak canopies, and dormer shadows before a single panel is ordered.',
-    backdrop: MEDIA.solarInsightCard,
+      'Rrjet fleksibël në kohë reale për RTK (1–2 cm) dhe DGPS (20–50 cm), stacione të dedikuara GNSS dhe monitorim të strukturave strategjike.',
+    backdrop: MEDIA.gnssRtkSurveyor,
   },
   {
-    id: 'gauge',
-    title: 'Conservative Output Modeling',
+    id: 'uav',
+    title: 'UAV / Hartografi & Projekte 3D',
     description:
-      'We target realistic annual offset backed by 12 months of historical kWh consumption rather than inflated headline promises.',
-    backdrop: MEDIA.smartHomeSolar,
+      'Imazhe ajrore me rezolucion 2–5 cm, ortofoto 3D dhe modele të terrenit, përfshirë projektin Net Castle në Gjirokastër.',
+    backdrop: MEDIA.aerialFacility,
   },
   {
-    id: 'battery',
-    title: 'LFP Storage & EV Readiness',
+    id: 'monitoring',
+    title: 'Projektim, Monitorim & Studime Gjeoteknike',
     description:
-      'Configure essential-circuit backup and evening discharge schedules with safe lithium-iron-phosphate battery packs.',
-    backdrop: MEDIA.serviceBattery,
+      'Inxhinieri civile, rrugë, hidroteknikë, instalime fotovoltaike, analiza sizmike e gjeoteknike dhe matja e lëvizjeve gjatë tërmeteve.',
+    backdrop: MEDIA.civilEngineeringRoad,
   },
   {
-    id: 'clarity',
-    title: 'Plain-English Proposal Review',
+    id: 'instruments',
+    title: 'Instrumente LaserTech & Katalogu Topcon',
     description:
-      'Compare baseline cash costs, inverter architectures, and warranty terms transparently before signing any agreement.',
-    backdrop: MEDIA.projectGroundMount,
+      'Distributor i Laser Technology në Shqipëri (TruPulse 200/360) dhe faqe e indeksuar me instrumente Topcon (GLS-2000, HiPer V, stacione totale).',
+    backdrop: MEDIA.hardwareDetail,
   },
 ];
 
@@ -59,18 +59,18 @@ export function FeatureGlassShowcase() {
         <Reveal>
           <div className="ec-section-head">
             <div className="ec-section-head__left">
-              <EyebrowBadge label="WHY ECOVANTA" tone="light" dot="ink" />
+              <EyebrowBadge label="FUSHAT TEKNIKE" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
-                lead="Thoughtful engineering,"
-                muted="verified before installation"
-                italicWord="verified"
+                lead="Aftësi inxhinierike,"
+                muted="rrjet GNSS dhe instrumente"
+                italicWord="instrumente"
               />
             </div>
             <div className="ec-section-head__right">
               <CharBlurReveal
                 as="p"
-                text="Select any discipline below to inspect the live telemetry and planning model behind our proposals."
+                text="Zgjidhni një fushë më poshtë për të shqyrtuar përmbledhjen e parametrave të publikuar nga Land & Co."
                 slideY={8}
                 staggerMs={9}
               />
@@ -79,7 +79,6 @@ export function FeatureGlassShowcase() {
         </Reveal>
 
         <div className="ec-feature-glass-grid">
-          {/* Left Accordion */}
           <div className="ec-feature-acc-list">
             {FEATURE_POINTS.map((item, idx) => {
               const isOpen = idx === activeIdx;
@@ -134,7 +133,6 @@ export function FeatureGlassShowcase() {
             })}
           </div>
 
-          {/* Right Blurred Stage + Swapping Frosted Glass Widget */}
           <ScaleUpReveal>
             <div className="ec-feature-stage">
               <AnimatePresence mode="wait">
@@ -160,196 +158,124 @@ export function FeatureGlassShowcase() {
                   transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
                   className="ec-feature-widget ec-glass-dark"
                 >
-                  {active.id === 'shading' && (
+                  {active.id === 'satnet' && (
                     <>
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                        }}
+                      <span
+                        className="ec-glass-chip ec-glass-frost"
+                        style={{ width: 'fit-content' }}
                       >
-                        <span className="ec-glass-chip ec-glass-frost">
-                          <span className="ec-pulse-dot" />
-                          <span>Solar Roof Exposure</span>
-                        </span>
-                        <span style={{ color: 'var(--ec-lime)', fontSize: 13 }}>
-                          3D Shade Map
-                        </span>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                        {[
-                          { label: 'South-West Plane', pct: '96%' },
-                          { label: 'Due South Array', pct: '92%' },
-                          { label: 'East-West Split', pct: '84%' },
-                        ].map((bar) => (
-                          <div key={bar.label} className="ec-bar-row">
-                            <div
-                              style={{
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                fontSize: 13,
-                              }}
-                            >
-                              <span>{bar.label}</span>
-                              <span style={{ color: 'var(--ec-lime)' }}>
-                                {bar.pct}
-                              </span>
-                            </div>
-                            <div className="ec-bar-track">
-                              <motion.div
-                                className="ec-bar-fill"
-                                initial={{ width: 0 }}
-                                animate={{ width: bar.pct }}
-                                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-
-                  {active.id === 'gauge' && (
-                    <>
-                      <span className="ec-glass-chip ec-glass-frost" style={{ width: 'fit-content' }}>
                         <span className="ec-pulse-dot" />
-                        <span>Annual Production Target</span>
-                      </span>
-
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 20,
-                        }}
-                      >
-                        <svg width="96" height="96" viewBox="0 0 100 100">
-                          <circle
-                            cx="50"
-                            cy="50"
-                            r="40"
-                            fill="none"
-                            stroke="rgba(255,255,255,0.14)"
-                            strokeWidth="9"
-                          />
-                          <motion.circle
-                            cx="50"
-                            cy="50"
-                            r="40"
-                            fill="none"
-                            stroke="#c8f169"
-                            strokeWidth="9"
-                            strokeLinecap="round"
-                            strokeDasharray="251.2"
-                            initial={{ strokeDashoffset: 251.2 }}
-                            animate={{ strokeDashoffset: 251.2 * 0.16 }}
-                            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                            transform="rotate(-90 50 50)"
-                          />
-                          <text
-                            x="50"
-                            y="55"
-                            textAnchor="middle"
-                            fill="#ffffff"
-                            fontSize="20"
-                            fontWeight="600"
-                          >
-                            84%
-                          </text>
-                        </svg>
-
-                        <div>
-                          <div style={{ fontSize: 18, fontWeight: 500 }}>
-                            14,200 kWh / yr
-                          </div>
-                          <p
-                            style={{
-                              fontSize: 13,
-                              color: 'var(--ec-white-82)',
-                              marginTop: 4,
-                            }}
-                          >
-                            Conservative irradiance projection calibrated to
-                            actual utility meter intervals.
-                          </p>
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  {active.id === 'battery' && (
-                    <>
-                      <span className="ec-glass-chip ec-glass-frost" style={{ width: 'fit-content' }}>
-                        <span className="ec-pulse-dot" />
-                        <span>Storage Telemetry</span>
+                        <span>SATNET CORS</span>
                       </span>
 
                       <div className="ec-grid-2" style={{ gap: 12 }}>
                         <div
                           className="ec-glass-frost"
-                          style={{ borderRadius: 16, padding: 16 }}
+                          style={{ borderRadius: 16, padding: 14 }}
                         >
                           <div style={{ fontSize: 12, color: 'var(--ec-white-muted)' }}>
-                            Capacity
+                            Metoda RTK
                           </div>
                           <div
                             style={{
                               fontFamily: 'var(--font-display)',
-                              fontSize: 28,
+                              fontSize: 26,
                               color: 'var(--ec-lime)',
                             }}
                           >
-                            13.5 kWh
+                            1–2 cm
                           </div>
                         </div>
                         <div
                           className="ec-glass-frost"
-                          style={{ borderRadius: 16, padding: 16 }}
+                          style={{ borderRadius: 16, padding: 14 }}
                         >
                           <div style={{ fontSize: 12, color: 'var(--ec-white-muted)' }}>
-                            Transfer
+                            Metoda DGPS
                           </div>
                           <div
                             style={{
                               fontFamily: 'var(--font-display)',
-                              fontSize: 28,
+                              fontSize: 26,
                               color: 'var(--ec-white)',
                             }}
                           >
-                            Sub-1s
+                            20–50 cm
                           </div>
                         </div>
                       </div>
                       <p style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
-                        Automatic evening discharge and storm reserve protection
-                        configured cleanly for essential circuits.
+                        Protokollet: CMR, CMR+, DGPS, RTCM 2.3 dhe RTCM 3.0
+                        (GPS + GLONASS).
                       </p>
                     </>
                   )}
 
-                  {active.id === 'clarity' && (
+                  {active.id === 'uav' && (
                     <>
-                      <span className="ec-glass-chip ec-glass-frost" style={{ width: 'fit-content' }}>
+                      <span
+                        className="ec-glass-chip ec-glass-frost"
+                        style={{ width: 'fit-content' }}
+                      >
                         <span className="ec-pulse-dot" />
-                        <span>Verified Homeowner Feedback</span>
+                        <span>UAV &amp; Modele 3D</span>
                       </span>
-                      <p
+                      <div
                         style={{
                           fontFamily: 'var(--font-display)',
-                          fontSize: 19,
-                          lineHeight: 1.4,
-                          color: 'var(--ec-white)',
+                          fontSize: 32,
+                          color: 'var(--ec-lime)',
                         }}
                       >
-                        “Every line of our cash scope, inverter warranty, and
-                        utility timeline was explained clearly before we
-                        committed.”
-                      </p>
-                      <div style={{ fontSize: 13, color: 'var(--ec-lime)' }}>
-                        Sarah Whitman · Austin, TX
+                        2–5 cm rezolucion
                       </div>
+                      <p style={{ fontSize: 13.5, color: 'var(--ec-white-82)' }}>
+                        Ortofoto 3D dhe modele të terrenit. Në projektin rajonal
+                        Net Castle (2016) u realizua skanim me dron dhe vizita
+                        virtuale 3D të kalave.
+                      </p>
+                    </>
+                  )}
+
+                  {active.id === 'monitoring' && (
+                    <>
+                      <span
+                        className="ec-glass-chip ec-glass-frost"
+                        style={{ width: 'fit-content' }}
+                      >
+                        <span className="ec-pulse-dot" />
+                        <span>KRGJSH &amp; Gjeoteknikë</span>
+                      </span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        <div style={{ fontSize: 16, fontWeight: 500 }}>
+                          Referenca kombëtare me ASIG (2018)
+                        </div>
+                        <p style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
+                          42 pika gravimetrike të rendit të parë, gjeoid
+                          Tiranë–Durrës (~500 km²), 11 pika magnetike dhe 2
+                          mareografë real-time në Shëngjin dhe Orikum.
+                        </p>
+                      </div>
+                    </>
+                  )}
+
+                  {active.id === 'instruments' && (
+                    <>
+                      <span
+                        className="ec-glass-chip ec-glass-frost"
+                        style={{ width: 'fit-content' }}
+                      >
+                        <span className="ec-pulse-dot" />
+                        <span>Distributor LaserTech &amp; Topcon</span>
+                      </span>
+                      <div style={{ fontSize: 16, fontWeight: 500 }}>
+                        TruPulse 200 / 360 &amp; GLS-2000
+                      </div>
+                      <p style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
+                        Shitje, servis dhe garanci për Laser Technology (Missing
+                        Line, TruVector 360°), plus katalog i indeksuar Topcon
+                        (stoku aktual konfirmohet me kompaninë).
+                      </p>
                     </>
                   )}
                 </motion.div>
