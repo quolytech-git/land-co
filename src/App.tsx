@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -11,15 +11,36 @@ import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { SatnetPage } from './pages/SatnetPage';
-import { NetworkServicePage } from './pages/NetworkServicePage';
-import { LaserTechPage } from './pages/LaserTechPage';
-import { TopconPage } from './pages/TopconPage';
-import { PartnersPage } from './pages/PartnersPage';
-import { ContactPage } from './pages/ContactPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ProjectsPage = lazy(() =>
+  import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
+);
+const SatnetPage = lazy(() =>
+  import('./pages/SatnetPage').then((m) => ({ default: m.SatnetPage }))
+);
+const NetworkServicePage = lazy(() =>
+  import('./pages/NetworkServicePage').then((m) => ({
+    default: m.NetworkServicePage,
+  }))
+);
+const LaserTechPage = lazy(() =>
+  import('./pages/LaserTechPage').then((m) => ({ default: m.LaserTechPage }))
+);
+const TopconPage = lazy(() =>
+  import('./pages/TopconPage').then((m) => ({ default: m.TopconPage }))
+);
+const PartnersPage = lazy(() =>
+  import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -87,7 +108,9 @@ export function App() {
       <ScrollToTop />
       <Navbar />
       <main>
-        <AppRoutes />
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+          <AppRoutes />
+        </Suspense>
       </main>
       <Footer />
     </BrowserRouter>
