@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
@@ -16,14 +16,46 @@ const FAN_AVATARS = [
 ];
 
 export function SolarStoriesCarousel() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [offsetX, setOffsetX] = useState(0);
+  const [maxTravel, setMaxTravel] = useState(0);
+  const [stepSize, setStepSize] = useState(360);
+
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const fanRef = useRef<HTMLDivElement | null>(null);
   const fanInView = useInView(fanRef, { once: true, amount: 0.4 });
-  const maxIndex = Math.max(0, PROJECTS.length - 2);
 
-  const handlePrev = () => setActiveSlide((prev) => Math.max(0, prev - 1));
-  const handleNext = () =>
-    setActiveSlide((prev) => Math.min(maxIndex, prev + 1));
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const measure = () => {
+      const nextMax = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const firstSlide = track.querySelector('.ec-story-slide') as HTMLElement | null;
+      const slideWidth = firstSlide ? firstSlide.offsetWidth + 16 : 360;
+      setMaxTravel(nextMax);
+      setStepSize(slideWidth);
+      setOffsetX((prev) => Math.min(prev, nextMax));
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(viewport);
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, []);
+
+  const canPrev = offsetX > 2;
+  const canNext = offsetX < maxTravel - 2;
+
+  const handlePrev = () => {
+    setOffsetX((prev) => Math.max(0, prev - stepSize));
+  };
+
+  const handleNext = () => {
+    setOffsetX((prev) => Math.min(maxTravel, prev + stepSize));
+  };
 
   return (
     <section
@@ -44,7 +76,10 @@ export function SolarStoriesCarousel() {
 
               {/* Evermind Fanned Overlapping Social Proof Stack */}
               <div ref={fanRef} className="ec-avatar-fan-wrap">
-                <div className="ec-avatar-fan" aria-label="4.9 out of 5 customer rating">
+                <div
+                  className="ec-avatar-fan"
+                  aria-label="4.9 out of 5 customer rating"
+                >
                   {FAN_AVATARS.map((av, idx) => (
                     <motion.div
                       key={av.alt}
@@ -93,10 +128,10 @@ export function SolarStoriesCarousel() {
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={handlePrev}
-                disabled={activeSlide === 0}
+                disabled={!canPrev}
                 className="ec-carousel-btn"
                 aria-label="Previous project story"
-                style={{ opacity: activeSlide === 0 ? 0.45 : 1 }}
+                style={{ opacity: canPrev ? 1 : 0.45 }}
               >
                 <ArrowLeft size={17} />
               </motion.button>
@@ -104,10 +139,10 @@ export function SolarStoriesCarousel() {
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={handleNext}
-                disabled={activeSlide >= maxIndex}
+                disabled={!canNext}
                 className="ec-carousel-btn"
                 aria-label="Next project story"
-                style={{ opacity: activeSlide >= maxIndex ? 0.45 : 1 }}
+                style={{ opacity: canNext ? 1 : 0.45 }}
               >
                 <ArrowRight size={17} />
               </motion.button>
@@ -115,22 +150,27 @@ export function SolarStoriesCarousel() {
           </div>
         </Reveal>
 
-        <div className="ec-carousel-viewport">
+        <div ref={viewportRef} className="ec-carousel-viewport">
           <motion.div
+            ref={trackRef}
             className="ec-carousel-track"
             drag="x"
-            dragConstraints={{ left: -maxIndex * 360, right: 0 }}
-            dragElastic={0.12}
-            animate={{ x: -activeSlide * 340 }}
+            dragConstraints={{ left: -maxTravel, right: 0 }}
+            dragElastic={0.1}
+            onDragEnd={(_, info) => {
+              const projected = Math.min(
+                maxTravel,
+                Math.max(0, offsetX - info.offset.x)
+              );
+              setOffsetX(projected);
+            }}
+            animate={{ x: -offsetX }}
             transition={{ type: 'spring', stiffness: 240, damping: 28 }}
           >
             {PROJECTS.map((project) => (
               <article key={project.id} className="ec-story-slide">
                 <div className="ec-story-slide__media">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                  />
+                  <img src={project.image} alt={project.title} />
                   <div className="ec-story-slide__scrim" />
                   <div
                     style={{
