@@ -175,9 +175,12 @@
   color: var(--ec-ink);
 }
 
-.ec-filter-pill--active {
+.ec-filter-pill--active,
+.ec-filter-pill--active:hover {
   background-color: var(--ec-ink);
   color: var(--ec-white);
+  border-color: var(--ec-ink);
+  box-shadow: inset 0 0 0 1px rgba(200, 241, 105, 0.35);
 }
 
 /* Pricing Plans */
