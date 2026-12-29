@@ -279,7 +279,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-emri">Emri *</label>
                       <input
                         id="sat-emri"
+                        name="given-name"
                         type="text"
+                        autoComplete="given-name"
                         required
                         value={form.emri}
                         onChange={(e) => updateField('emri', e.target.value)}
@@ -290,7 +292,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-mbiemri">Mbiemri *</label>
                       <input
                         id="sat-mbiemri"
+                        name="family-name"
                         type="text"
+                        autoComplete="family-name"
                         required
                         value={form.mbiemri}
                         onChange={(e) => updateField('mbiemri', e.target.value)}
@@ -301,7 +305,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-kompania">Kompania</label>
                       <input
                         id="sat-kompania"
+                        name="organization"
                         type="text"
+                        autoComplete="organization"
                         value={form.kompania}
                         onChange={(e) => updateField('kompania', e.target.value)}
                         className="ec-input"
@@ -369,7 +375,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-email">Email *</label>
                       <input
                         id="sat-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         required
                         value={form.email}
                         onChange={(e) => updateField('email', e.target.value)}
@@ -380,7 +388,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-website">Website</label>
                       <input
                         id="sat-website"
+                        name="url"
                         type="url"
+                        autoComplete="url"
                         value={form.website}
                         onChange={(e) => updateField('website', e.target.value)}
                         className="ec-input"
@@ -390,7 +400,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-tel">Telefoni celular *</label>
                       <input
                         id="sat-tel"
+                        name="tel"
                         type="tel"
+                        autoComplete="tel"
                         required
                         value={form.telefon}
                         onChange={(e) => updateField('telefon', e.target.value)}
@@ -463,7 +475,9 @@ export function SatnetPage() {
                       </label>
                       <input
                         id="sat-user"
+                        name="username"
                         type="text"
+                        autoComplete="username"
                         value={form.username}
                         onChange={(e) => updateField('username', e.target.value)}
                         className="ec-input"
@@ -473,7 +487,9 @@ export function SatnetPage() {
                       <label htmlFor="sat-pass">Fjalëkalimi i preferuar</label>
                       <input
                         id="sat-pass"
+                        name="new-password"
                         type="password"
+                        autoComplete="new-password"
                         value={form.password}
                         onChange={(e) => updateField('password', e.target.value)}
                         className="ec-input"
