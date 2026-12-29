@@ -47,7 +47,7 @@ export function LogoMark({
             lineHeight: 1,
           }}
         >
-          ECOVANTA
+          LAND &amp; CO
         </span>
       )}
     </span>

@@ -9,9 +9,9 @@ interface LoadingScreenProps {
 }
 
 const STAGES = [
-  'Calibrating solar irradiance',
-  'Preparing clean energy blueprint',
-  'Ecovanta ready',
+  'Duke ngarkuar shërbimet e inxhinierisë',
+  'Duke sinkronizuar rrjetin SATNET',
+  'Land & Co gati',
 ];
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
@@ -68,7 +68,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           className="ec-loader"
           role="status"
           aria-live="polite"
-          aria-label="Loading Ecovanta"
+          aria-label="Duke ngarkuar Land & Co"
           initial={{ y: 0, opacity: 1 }}
           exit={{
             y: '-100%',
@@ -101,7 +101,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           >
             <div className="ec-loader__top">
               <LogoMark variant="light" size={24} />
-              <EyebrowBadge label="SOLAR READY" tone="dark" dot="lime" />
+              <EyebrowBadge label="GJEODEZI & INXHINIERI" tone="dark" dot="lime" trigger="mount" />
             </div>
 
             <div className="ec-loader__ring-wrap">
@@ -127,7 +127,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div className="ec-loader__status-row">
                 <span className="ec-loader__stage">{stageLabel}</span>
-                <span>Texas Clean Energy</span>
+                <span>Tiranë • Shqipëri</span>
               </div>
               <div className="ec-loader__track">
                 <div
