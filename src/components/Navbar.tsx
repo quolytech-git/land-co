@@ -140,7 +140,17 @@ export function Navbar() {
                       active ? 'ec-nav__link--active' : ''
                     }`}
                   >
-                    {active && <span className="ec-nav__active-dot" />}
+                    {active && (
+                      <motion.span
+                        layoutId="ec-nav-active-dot"
+                        className="ec-nav__active-dot"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                      />
+                    )}
                     <span>{item.label}</span>
                     {isProducts && (
                       <ChevronDown

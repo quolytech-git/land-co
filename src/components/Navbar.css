@@ -94,11 +94,14 @@
 }
 
 .ec-nav__active-dot {
+  position: absolute;
+  left: calc(50% - 2.5px);
+  bottom: 3px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background-color: var(--ec-lime);
-  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .ec-nav__chevron {
