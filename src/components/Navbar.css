@@ -58,13 +58,13 @@
 .ec-nav__link {
   position: relative;
   z-index: 2;
-  height: 40px;
-  padding: 0 11px;
+  height: 38px;
+  padding: 0 9px;
   border-radius: 100px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -74,7 +74,8 @@
 }
 
 .ec-nav-shell--compact .ec-nav__link {
-  padding: 0 10px;
+  padding: 0 8px;
+  font-size: 12.5px;
 }
 
 .ec-nav__link:hover,
@@ -309,7 +310,7 @@
   margin-top: 8px;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1140px) {
   .ec-nav__links,
   .ec-nav__cta,
   .ec-nav-mega {
