@@ -433,22 +433,33 @@
 }
 
 .ec-pulse-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--ec-lime);
-  box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.7);
-  animation: ec-pulse-ring 2.2s infinite;
+  flex-shrink: 0;
+}
+
+/* The ring is a separate layer animated with transform and opacity only,
+   so it never repaints the surrounding card. */
+.ec-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(200, 241, 105, 0.65);
+  animation: ec-pulse-ring 2.2s ease-out infinite;
 }
 
 @keyframes ec-pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.65);
+    transform: scale(1);
+    opacity: 1;
   }
-  70% {
-    box-shadow: 0 0 0 8px rgba(200, 241, 105, 0);
-  }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 rgba(200, 241, 105, 0);
+    transform: scale(3.3);
+    opacity: 0;
   }
 }
