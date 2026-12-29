@@ -1,0 +1,401 @@
+/* 1. Dual Expanding Split-Image Cards (Evermind) */
+.ec-split-expand-row {
+  display: flex;
+  gap: 16px;
+  height: 520px;
+}
+
+.ec-split-expand-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--ec-dark);
+  color: var(--ec-white);
+  min-width: 0;
+}
+
+.ec-split-expand-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.ec-split-expand-card:hover .ec-split-expand-card__bg {
+  transform: scale(1.05);
+}
+
+.ec-split-expand-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 12, 0.72) 0%,
+    rgba(14, 15, 12, 0.25) 50%,
+    rgba(14, 15, 12, 0.84) 100%
+  );
+}
+
+.ec-split-expand-card__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 440px;
+}
+
+.ec-split-expand-card__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ec-split-expand-card__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ec-white);
+  transition:
+    background-color 0.25s var(--ease-framer),
+    color 0.25s var(--ease-framer),
+    transform 0.3s var(--ease-out-expo);
+}
+
+.ec-split-expand-card:hover .ec-split-expand-card__arrow {
+  background-color: var(--ec-lime);
+  border-color: var(--ec-lime);
+  color: var(--ec-ink);
+  transform: rotate(-45deg);
+}
+
+/* 2. Feature Accordion + Swapping Glass Widget */
+.ec-feature-glass-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.ec-feature-acc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ec-feature-acc-row {
+  border-bottom: 1px solid var(--ec-border-light);
+}
+
+.ec-feature-acc-row:first-child {
+  border-top: 1px solid var(--ec-border-light);
+}
+
+.ec-feature-acc-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ec-feature-acc-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ec-muted);
+  transition: color 0.25s var(--ease-framer);
+}
+
+.ec-feature-acc-row--active .ec-feature-acc-title {
+  color: var(--ec-ink);
+}
+
+.ec-feature-acc-body {
+  padding: 0 6px 20px;
+  color: var(--ec-body);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.ec-feature-stage {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  min-height: 460px;
+  padding: 28px;
+  display: grid;
+  place-items: center;
+  background-color: var(--ec-dark);
+}
+
+.ec-feature-stage__bg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(10px) saturate(1.1);
+  opacity: 0.78;
+}
+
+.ec-feature-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(14, 15, 12, 0.35) 0%,
+    rgba(14, 15, 12, 0.75) 100%
+  );
+}
+
+.ec-feature-widget {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 100%);
+  border-radius: 24px;
+  padding: 26px;
+  color: var(--ec-white);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ec-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ec-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ec-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(200, 241, 105, 0.65) 0%, var(--ec-lime) 100%);
+}
+
+/* 3. Fanned Overlapping Social Proof Stack + Stories Carousel */
+.ec-carousel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.ec-avatar-fan-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.ec-avatar-fan {
+  position: relative;
+  height: 46px;
+  width: 248px;
+}
+
+.ec-avatar-fan__pill {
+  position: absolute;
+  top: 0;
+  width: 58px;
+  height: 46px;
+  border-radius: 100px;
+  overflow: hidden;
+  border: 2px solid var(--ec-white);
+  box-shadow: 0 8px 20px rgba(14, 15, 12, 0.14);
+}
+
+.ec-avatar-fan__pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ec-avatar-fan__star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--ec-lime);
+  color: var(--ec-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ec-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ec-carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ec-border-light);
+  background-color: var(--ec-white);
+  color: var(--ec-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-framer),
+    border-color 0.2s var(--ease-framer);
+}
+
+.ec-carousel-btn:hover {
+  background-color: var(--ec-lime);
+  border-color: var(--ec-lime);
+}
+
+.ec-carousel-viewport {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.ec-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.ec-carousel-track {
+  display: flex;
+  gap: 16px;
+}
+
+.ec-story-slide {
+  flex: 0 0 calc((100% - 32px) / 2.35);
+  background-color: var(--ec-stone);
+  border-radius: var(--radius-card);
+  padding: 16px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 460px;
+}
+
+.ec-story-slide__media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 230px;
+  background-color: var(--ec-dark);
+}
+
+.ec-story-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.ec-story-slide:hover .ec-story-slide__media img {
+  transform: scale(1.06);
+}
+
+.ec-story-slide__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 12, 0.1) 0%,
+    rgba(14, 15, 12, 0.72) 100%
+  );
+}
+
+.ec-story-slide__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.ec-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ec-ink);
+}
+
+.ec-story-link__circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--ec-lime);
+  color: var(--ec-ink);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.25s var(--ease-framer),
+    color 0.25s var(--ease-framer),
+    transform 0.3s var(--ease-out-expo);
+}
+
+.ec-story-slide:hover .ec-story-link__circle {
+  background-color: var(--ec-ink);
+  color: var(--ec-lime);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 960px) {
+  .ec-split-expand-row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ec-split-expand-card {
+    min-height: 360px;
+  }
+
+  .ec-feature-glass-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ec-story-slide {
+    flex: 0 0 84%;
+  }
+}
+
+@media (max-width: 809px) {
+  .ec-feature-stage {
+    min-height: 380px;
+    padding: 18px;
+  }
+
+  .ec-story-slide {
+    flex: 0 0 92%;
+    min-height: 410px;
+  }
+}
