@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import {
   BrowserRouter,
+  Navigate,
   Route,
   Routes,
   useLocation,
@@ -12,15 +13,13 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ProjectsPage } from './pages/ProjectsPage';
-import { PricingPage } from './pages/PricingPage';
-import { BlogPage } from './pages/BlogPage';
-import { BlogArticlePage } from './pages/BlogArticlePage';
-import { FaqPage } from './pages/FaqPage';
+import { SatnetPage } from './pages/SatnetPage';
+import { NetworkServicePage } from './pages/NetworkServicePage';
+import { LaserTechPage } from './pages/LaserTechPage';
+import { TopconPage } from './pages/TopconPage';
+import { PartnersPage } from './pages/PartnersPage';
 import { ContactPage } from './pages/ContactPage';
-import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -47,20 +46,38 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/:slug" element={<ServiceDetailPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogArticlePage />} />
-        <Route path="/faq" element={<FaqPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/privacy-policy" element={<LegalPage mode="privacy" />} />
-        <Route
-          path="/terms-and-conditions"
-          element={<LegalPage mode="terms" />}
-        />
+        <Route path="/shtepi" element={<HomePage />} />
+        <Route path="/sht%C3%ABpi" element={<HomePage />} />
+
+        <Route path="/rreth-nesh" element={<AboutPage />} />
+        <Route path="/rreth_nesh" element={<AboutPage />} />
+
+        <Route path="/projekte" element={<ProjectsPage />} />
+
+        <Route path="/satnet" element={<SatnetPage />} />
+        <Route path="/satnet_live_rtk_cors_network" element={<SatnetPage />} />
+
+        <Route path="/sherbim-rrjeti" element={<NetworkServicePage />} />
+        <Route path="/sherbim_rrjeti" element={<NetworkServicePage />} />
+        <Route path="/sh%C3%ABrbim_rrjeti" element={<NetworkServicePage />} />
+
+        <Route path="/produkte-lasertech" element={<LaserTechPage />} />
+        <Route path="/produkte_lasertech" element={<LaserTechPage />} />
+
+        <Route path="/produkte-topcon" element={<TopconPage />} />
+        <Route path="/produkte_topcon" element={<TopconPage />} />
+
+        <Route path="/partnere" element={<PartnersPage />} />
+        <Route path="/partner%C3%AB" element={<PartnersPage />} />
+
+        <Route path="/kontakt" element={<ContactPage />} />
+
+        {/* Legacy convenience redirects */}
+        <Route path="/about" element={<Navigate to="/rreth-nesh" replace />} />
+        <Route path="/projects" element={<Navigate to="/projekte" replace />} />
+        <Route path="/pricing" element={<Navigate to="/sherbim-rrjeti" replace />} />
+        <Route path="/contact" element={<Navigate to="/kontakt" replace />} />
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AnimatePresence>

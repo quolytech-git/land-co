@@ -1,4 +1,5 @@
 import { MEDIA } from '../data/media';
+import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
@@ -6,20 +7,25 @@ import { PageShell } from '../components/MotionPrimitives';
 import './Subpages.css';
 
 export function NotFoundPage() {
+  usePageMeta(
+    'Faqja nuk u gjet (404) | Land & Co sh.p.k.',
+    'Faqja e kërkuar nuk u gjet në Land & Co sh.p.k.'
+  );
+
   return (
     <PageShell>
       <section className="ec-page-wrap" style={{ paddingBottom: 32 }}>
         <div className="ec-404-box">
           <img
-            src={MEDIA.processBanner}
-            alt="Solar array background"
+            src={MEDIA.precisionMounting}
+            alt="Land & Co sfond"
             className="ec-subhero__bg"
             style={{ opacity: 0.36 }}
           />
           <div className="ec-subhero__scrim" />
 
           <div style={{ position: 'relative', zIndex: 2 }}>
-            <EyebrowBadge label="ERROR 404" tone="dark" dot="lime" />
+            <EyebrowBadge label="ERROR 404" tone="dark" dot="lime" trigger="mount" />
           </div>
 
           <div className="ec-404-digits" aria-label="404">
@@ -41,13 +47,15 @@ export function NotFoundPage() {
           >
             <TwoToneHeading
               as="h2"
-              lead="Looks Like This Page"
-              muted="Has Lost Its Power"
+              lead="Kjo faqe nuk u gjet"
+              muted="në strukturën e website-it"
+              italicWord="gjet"
               tone="dark"
+              trigger="mount"
             />
             <p style={{ color: 'var(--ec-white-82)' }}>
-              The page you’re looking for may have moved or no longer exists.
-              Head back home or reach out to our team for guidance.
+              Adresa e kërkuar nuk ekziston ose është zhvendosur. Kthehuni në
+              faqen kryesore ose na kontaktoni direkt.
             </p>
             <div
               style={{
@@ -58,10 +66,10 @@ export function NotFoundPage() {
                 marginTop: 8,
               }}
             >
-              <PillButton label="Back to Home" to="/" variant="light" />
+              <PillButton label="Kthehu në Shtëpi" to="/" variant="light" />
               <PillButton
-                label="Contact Ecovanta"
-                to="/contact"
+                label="Na kontaktoni"
+                to="/kontakt"
                 variant="glass"
               />
             </div>
