@@ -25,6 +25,9 @@ import { TrustMarquee } from '../components/TrustMarquee';
 import { ImpactShowcase } from '../components/ImpactShowcase';
 import { StaircaseTimeline } from '../components/StaircaseTimeline';
 import { PrinciplesAccordion } from '../components/PrinciplesAccordion';
+import { ExpandingSplitCards } from '../components/ExpandingSplitCards';
+import { FeatureGlassShowcase } from '../components/FeatureGlassShowcase';
+import { SolarStoriesCarousel } from '../components/SolarStoriesCarousel';
 import {
   PageShell,
   Reveal,
@@ -371,7 +374,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE IMPACT SHOWCASE (OpenBrief Metric Selector) */}
+      {/* 5. DUAL EXPANDING SPLIT-IMAGE CARDS (Evermind) */}
+      <ExpandingSplitCards />
+
+      {/* 6. INTERACTIVE IMPACT SHOWCASE (OpenBrief Metric Selector) */}
       <ImpactShowcase />
 
       {/* 6. ADDED GLASS MEDIA CARDS SHOWCASE */}
@@ -484,7 +490,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. ASCENDING STAIRCASE TIMELINE (OpenBrief) */}
+      {/* 8. INTERACTIVE FEATURE ACCORDION + SWAPPING GLASS WIDGET (Evermind) */}
+      <FeatureGlassShowcase />
+
+      {/* 9. ASCENDING STAIRCASE TIMELINE (OpenBrief) */}
       <StaircaseTimeline />
 
       {/* 9. OUR PROCESS (DARK PHOTO BANNER + 4 GLASS CARDS) */}
@@ -563,7 +572,10 @@ export function HomePage() {
       {/* 10. INTERACTIVE PRINCIPLES ACCORDION (OpenBrief) */}
       <PrinciplesAccordion />
 
-      {/* 11. RECENT WORK (3-COLUMN PROJECT GRID) */}
+      {/* 11. SOLAR STORIES CAROUSEL + AVATAR FAN (Evermind) */}
+      <SolarStoriesCarousel />
+
+      {/* 12. RECENT WORK (3-COLUMN PROJECT GRID) */}
       <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
         <div className="ec-inner">
           <Reveal>

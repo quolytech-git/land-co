@@ -7,6 +7,7 @@ import { CheckList } from '../components/CheckList';
 import { CtaBanner } from '../components/CtaBanner';
 import { CharBlurReveal } from '../components/TextAnimations';
 import { StaircaseTimeline } from '../components/StaircaseTimeline';
+import { ExpandingSplitCards } from '../components/ExpandingSplitCards';
 import { PageShell, Reveal } from '../components/MotionPrimitives';
 import './HomePage.css';
 import './Subpages.css';
@@ -165,7 +166,10 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* 3. THIRTY-DAY STAIRCASE TIMELINE */}
+      {/* 3. DUAL EXPANDING PROPERTY PATHS */}
+      <ExpandingSplitCards />
+
+      {/* 4. THIRTY-DAY STAIRCASE TIMELINE */}
       <StaircaseTimeline />
 
       {/* 4. NOT SURE YET CTA BANNER */}

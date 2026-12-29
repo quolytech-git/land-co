@@ -7,6 +7,7 @@ import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
 import { CtaBanner } from '../components/CtaBanner';
 import { CharBlurReveal } from '../components/TextAnimations';
+import { SolarStoriesCarousel } from '../components/SolarStoriesCarousel';
 import {
   PageShell,
   Reveal,
@@ -259,7 +260,10 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      {/* 4. YOUR PROJECT CTA BANNER */}
+      {/* 4. SOLAR STORIES CAROUSEL */}
+      <SolarStoriesCarousel />
+
+      {/* 5. YOUR PROJECT CTA BANNER */}
       <CtaBanner
         image={MEDIA.ctaEngineer}
         eyebrow="YOUR PROJECT"
