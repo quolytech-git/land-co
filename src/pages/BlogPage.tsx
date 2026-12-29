@@ -240,7 +240,10 @@ export function BlogPage() {
               ) : (
                 <form className="ec-newsletter-form" onSubmit={handleSubscribe}>
                   <input
+                    id="blog-newsletter-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
