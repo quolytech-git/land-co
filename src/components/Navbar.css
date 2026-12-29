@@ -90,6 +90,7 @@
   border-radius: 100px;
   background-color: var(--ec-stone);
   border: 1px solid var(--ec-border-light);
+  pointer-events: none;
 }
 
 .ec-nav__active-dot {
