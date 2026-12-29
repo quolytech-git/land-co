@@ -1,37 +1,39 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { MEDIA } from '../data/media';
-import { PROJECTS } from '../data/siteData';
+import { EXTERNAL_LINKS, PROJECTS_LIST } from '../data/landcoData';
+import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
 import { CtaBanner } from '../components/CtaBanner';
 import { CharBlurReveal } from '../components/TextAnimations';
 import { SolarStoriesCarousel } from '../components/SolarStoriesCarousel';
-import {
-  PageShell,
-  Reveal,
-  StaggerGrid,
-  StaggerItem,
-} from '../components/MotionPrimitives';
+import { PageShell, Reveal } from '../components/MotionPrimitives';
 import './HomePage.css';
 import './Subpages.css';
 
 const PROJECT_CATEGORIES = [
-  'ALL',
-  'RESIDENTIAL',
-  'COMMERCIAL',
-  'SOLAR + STORAGE',
+  'Të gjitha',
+  'Gjeodezi & ASIG',
+  'UAV & 3D',
+  'Kadastër & Prona',
+  'Rrugë & Infrastrukturë',
 ] as const;
 
 export function ProjectsPage() {
+  usePageMeta(
+    'Projekte | Land & Co sh.p.k.',
+    'Referencat e kontratave të publikuara nga Land & Co (1996–2018): ASIG, Prefektura Gjirokastër, ALUIZNI, Tracasa, Albpetrol, Autoriteti Rrugor, BE, ARD Inc, OSBE dhe NMP / SRPP.'
+  );
+
   const [filter, setFilter] =
-    useState<(typeof PROJECT_CATEGORIES)[number]>('ALL');
+    useState<(typeof PROJECT_CATEGORIES)[number]>('Të gjitha');
 
   const visibleProjects =
-    filter === 'ALL'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter);
+    filter === 'Të gjitha'
+      ? PROJECTS_LIST
+      : PROJECTS_LIST.filter((p) => p.category === filter);
 
   return (
     <PageShell>
@@ -39,33 +41,33 @@ export function ProjectsPage() {
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.technicianPanelHi}
-            alt="Solar photovoltaic panel array installation"
+            src={MEDIA.civilEngineeringRoad}
+            alt="Projekte infrastrukture dhe gjeodezie Land & Co"
             className="ec-subhero__bg"
           />
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="OUR PROJECTS" tone="dark" dot="lime" trigger="mount" />
+            <EyebrowBadge label="PROJEKTE" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
-              <span>500+ Projects Planned</span>
+              <span>1996–2018 • 10 Referenca të Publikuara</span>
             </span>
           </div>
 
           <div className="ec-subhero__bottom">
             <TwoToneHeading
               as="h1"
-              lead="Explore Solar"
-              muted="Possibilities"
-              italicWord="Possibilities"
+              lead="Projektet e"
+              muted="publikuara ndër vite"
+              italicWord="publikuara"
               tone="dark"
               trigger="mount"
             />
             <div className="ec-subhero__right">
               <CharBlurReveal
                 as="p"
-                text="See how homes, commercial warehouses, and hybrid battery systems come together across varied roof types and open land."
+                text="Referencat e kontratave sipas viteve dhe klientëve të përmendur në faqen zyrtare të Land & Co."
                 className="ec-subhero__desc"
                 trigger="mount"
                 delay={0.2}
@@ -73,8 +75,8 @@ export function ProjectsPage() {
                 staggerMs={8}
               />
               <PillButton
-                label="Discuss Your Project"
-                to="/contact"
+                label="Na kontaktoni"
+                to="/kontakt"
                 variant="light"
               />
             </div>
@@ -82,103 +84,27 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      {/* 2. PROJECT CATEGORIES (3-COL) */}
+      {/* 2. COMPLETE PROJECTS LIST (ALL 10 FROM PDF P.5) */}
       <section className="ec-page-wrap ec-section">
         <div className="ec-inner">
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge
-                  label="PROJECT CATEGORIES"
-                  tone="light"
-                  dot="ink"
-                />
+                <EyebrowBadge label="REFERENCA KONTRATASH" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
-                  lead="Every Property"
-                  muted="Has Its Own Story"
-                />
-              </div>
-            </div>
-          </Reveal>
-
-          <StaggerGrid className="ec-grid-3">
-            <StaggerItem>
-              <article className="ec-tone-card ec-tone-card--stone">
-                <div className="ec-benefit-card__top">
-                  <span className="ec-benefit-card__num">01</span>
-                  <span
-                    className="ec-benefit-card__dot"
-                    style={{ backgroundColor: 'var(--ec-lime)' }}
-                  />
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <h4>Residential Rooftops</h4>
-                  <p>
-                    Clean, flush-mounted layouts designed around architectural
-                    lines, shading, and household comfort.
-                  </p>
-                </div>
-              </article>
-            </StaggerItem>
-
-            <StaggerItem>
-              <article className="ec-tone-card ec-tone-card--dark">
-                <div className="ec-benefit-card__top">
-                  <span className="ec-benefit-card__num">02</span>
-                  <span
-                    className="ec-benefit-card__dot"
-                    style={{ backgroundColor: 'var(--ec-lime)' }}
-                  />
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <h4>Commercial Buildings</h4>
-                  <p style={{ color: 'var(--ec-white-muted)' }}>
-                    Broad flat and low-slope roof arrays matched to daytime
-                    operational power needs.
-                  </p>
-                </div>
-              </article>
-            </StaggerItem>
-
-            <StaggerItem>
-              <article className="ec-tone-card ec-tone-card--lime">
-                <div className="ec-benefit-card__top">
-                  <span className="ec-benefit-card__num">03</span>
-                  <span
-                    className="ec-benefit-card__dot"
-                    style={{ backgroundColor: 'var(--ec-ink)' }}
-                  />
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <h4>Solar + Storage</h4>
-                  <p style={{ color: 'rgba(14, 15, 12, 0.78)' }}>
-                    Carports, ground mounts, and battery-backed homes built for
-                    resilience and evening control.
-                  </p>
-                </div>
-              </article>
-            </StaggerItem>
-          </StaggerGrid>
-        </div>
-      </section>
-
-      {/* 3. PROJECT GALLERY (3x2 GRID = 6 CARDS) */}
-      <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
-        <div className="ec-inner">
-          <Reveal>
-            <div className="ec-section-head">
-              <div className="ec-section-head__left">
-                <EyebrowBadge label="PROJECT GALLERY" tone="light" dot="ink" />
-                <TwoToneHeading
-                  as="h2"
-                  lead="Projects That Show"
-                  muted="What’s Possible"
+                  lead="Kontrata gjeodezike,"
+                  muted="kadastrale dhe rrugore"
+                  italicWord="kadastrale"
                 />
               </div>
             </div>
 
-            <div className="ec-filter-row" role="tablist" aria-label="Filter projects by category">
+            <div
+              className="ec-filter-row"
+              role="tablist"
+              aria-label="Filtro projektet sipas kategorisë"
+            >
               {PROJECT_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -190,88 +116,143 @@ export function ProjectsPage() {
                   }`}
                   onClick={() => setFilter(cat)}
                 >
-                  {cat === 'ALL' ? 'All Projects' : cat}
+                  {cat}
                 </button>
               ))}
             </div>
           </Reveal>
 
-          <div className="ec-grid-3">
-            {visibleProjects.map((project) => (
-              <Link
+          <div className="ec-grid-2">
+            {visibleProjects.map((project, idx) => (
+              <article
                 key={project.id}
-                to="/contact"
-                className="ec-project-card"
+                className={`ec-tone-card ${
+                  idx === 0 && filter === 'Të gjitha'
+                    ? 'ec-tone-card--dark'
+                    : 'ec-tone-card--stone'
+                }`}
+                style={{ minHeight: 195, gap: 16 }}
               >
-                <div className="ec-project-card__media">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="ec-project-card__img"
-                    loading="lazy"
-                  />
-                  <div className="ec-project-card__badges">
-                    <span className="ec-glass-chip ec-glass-dark">
-                      {project.category}
-                    </span>
-                    <span
-                      className="ec-glass-chip ec-glass-frost"
-                      style={{ color: '#ffffff' }}
-                    >
-                      {project.capacity}
-                    </span>
-                  </div>
-                  <span className="ec-project-card__hover-pill">
-                    <span>View Project</span>
-                    <span className="ec-project-card__hover-circle">
-                      <span />
-                    </span>
-                  </span>
-                </div>
-
                 <div
                   style={{
                     display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4,
-                    padding: '0 4px',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 10,
                   }}
                 >
-                  <div
+                  <span
                     style={{
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      justifyContent: 'space-between',
-                      gap: 10,
+                      padding: '5px 12px',
+                      borderRadius: 100,
+                      backgroundColor: 'var(--ec-lime)',
+                      color: 'var(--ec-ink)',
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 13,
+                      fontWeight: 600,
                     }}
                   >
-                    <h4 style={{ color: 'var(--ec-ink)' }}>{project.title}</h4>
-                    <span style={{ fontSize: 13, color: 'var(--ec-muted)' }}>
-                      {project.location}
-                    </span>
-                  </div>
-                  <p style={{ fontSize: 14, lineHeight: 1.5 }}>
-                    {project.summary}
-                  </p>
+                    {project.year}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 500,
+                      color:
+                        idx === 0 && filter === 'Të gjitha'
+                          ? 'var(--ec-white-muted)'
+                          : 'var(--ec-muted)',
+                    }}
+                  >
+                    {project.category}
+                  </span>
                 </div>
-              </Link>
+
+                <h3
+                  style={{
+                    fontSize: 22,
+                    color:
+                      idx === 0 && filter === 'Të gjitha'
+                        ? 'var(--ec-white)'
+                        : 'var(--ec-ink)',
+                  }}
+                >
+                  {project.client}
+                </h3>
+
+                <p
+                  style={{
+                    fontSize: 14.5,
+                    lineHeight: 1.6,
+                    color:
+                      idx === 0 && filter === 'Të gjitha'
+                        ? 'var(--ec-white-82)'
+                        : 'var(--ec-body)',
+                  }}
+                >
+                  {project.work}
+                </p>
+              </article>
             ))}
           </div>
+
+          <Reveal delay={0.08}>
+            <div
+              style={{
+                marginTop: 24,
+                padding: '18px 22px',
+                borderRadius: 18,
+                backgroundColor: 'var(--ec-stone)',
+                border: '1px solid var(--ec-border-light)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 14,
+                fontSize: 14,
+                color: 'var(--ec-body)',
+              }}
+            >
+              <span>
+                Faqja orienton vizitorët drejt portalit të kompanisë për
+                material shtesë dhe modelet 3D (përmbajtja e portalit nuk është
+                verifikuar në inventar).
+              </span>
+              <a
+                href={EXTERNAL_LINKS.portal}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontWeight: 600,
+                  color: 'var(--ec-ink)',
+                  textDecoration: 'underline',
+                }}
+              >
+                <span>web2.landcoal.com</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. SOLAR STORIES CAROUSEL */}
+      {/* 3. INTERACTIVE CAROUSEL */}
       <SolarStoriesCarousel />
 
-      {/* 5. YOUR PROJECT CTA BANNER */}
+      {/* 4. CTA BANNER */}
       <CtaBanner
-        image={MEDIA.ctaEngineer}
-        eyebrow="YOUR PROJECT"
-        headingLead="Have a Property in Mind?"
-        headingMuted="Let’s Map It Out"
-        description="Share your property address and energy goals—we’ll help you explore what a tailored installation could look like."
-        ctaLabel="Discuss Your Project"
-        ctaTo="/contact"
+        image={MEDIA.aerialFacility}
+        eyebrow="PORTALI & KONTAKTI"
+        headingLead="Kërkoni informacion shtesë"
+        headingMuted="për kontratat e realizuara?"
+        italicWord="kontratat"
+        description="Kontaktoni Land & Co sh.p.k. për referenca teknike, harta kadastrale dhe modele 3D."
+        ctaLabel="Na kontaktoni"
+        ctaTo="/kontakt"
       />
     </PageShell>
   );
