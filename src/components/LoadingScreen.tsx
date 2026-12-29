@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useTransform,
+} from 'framer-motion';
 import { EyebrowBadge } from './EyebrowBadge';
 import { LogoMark } from './LogoMark';
 import { lockScroll, unlockScroll } from '../utils/smoothScroll';
@@ -17,8 +25,21 @@ const STAGES = [
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const prefersReduced = useReducedMotion();
-  const [progress, setProgress] = useState(prefersReduced ? 100 : 0);
   const [visible, setVisible] = useState(true);
+  const [stage, setStage] = useState(0);
+
+  // Progress lives in a motion value so the counter and bar update every
+  // frame without re-rendering the whole loader.
+  const progress = useMotionValue(prefersReduced ? 100 : 0);
+  const percentText = useTransform(progress, (v) =>
+    String(Math.round(v)).padStart(2, '0')
+  );
+  const fillScale = useTransform(progress, (v) => v / 100);
+
+  useMotionValueEvent(progress, 'change', (v) => {
+    const next = v < 42 ? 0 : v < 92 ? 1 : 2;
+    setStage((prev) => (prev === next ? prev : next));
+  });
 
   useEffect(() => {
     if (prefersReduced) {
@@ -30,37 +51,27 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     }
 
     lockScroll();
-    const start = performance.now();
-    const duration = 1450;
-    let raf = 0;
-
-    const tick = (now: number) => {
-      const elapsed = Math.min((now - start) / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - elapsed, 3);
-      const next = Math.round(eased * 100);
-      setProgress(next);
-
-      if (elapsed < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        window.setTimeout(() => {
-          setVisible(false);
+    let hideTimer = 0;
+    const controls = animate(progress, 100, {
+      duration: 1.35,
+      ease: [0.65, 0, 0.35, 1],
+      onComplete: () => {
+        hideTimer = window.setTimeout(() => {
           unlockScroll();
+          setVisible(false);
           onComplete?.();
-        }, 260);
-      }
-    };
+        }, 180);
+      },
+    });
 
-    raf = requestAnimationFrame(tick);
     return () => {
-      cancelAnimationFrame(raf);
+      controls.stop();
+      window.clearTimeout(hideTimer);
       unlockScroll();
     };
-  }, [prefersReduced, onComplete]);
+  }, [prefersReduced, onComplete, progress]);
 
-  const stageLabel =
-    progress < 42 ? STAGES[0] : progress < 92 ? STAGES[1] : STAGES[2];
+  const stageLabel = STAGES[stage];
 
   return (
     <AnimatePresence>
@@ -70,11 +81,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           role="status"
           aria-live="polite"
           aria-label="Duke ngarkuar Land & Co"
-          initial={{ y: 0, opacity: 1 }}
+          initial={{ opacity: 1 }}
           exit={{
-            y: '-100%',
-            opacity: 0.96,
-            transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+            opacity: 0,
+            transition: { duration: 0.6, ease: [0.4, 0, 0.2, 1], delay: 0.08 },
           }}
         >
           <motion.div
@@ -98,6 +108,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="ec-loader__card ec-glass-dark"
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{
+              opacity: 0,
+              scale: 0.97,
+              y: -14,
+              transition: { duration: 0.4, ease: [0.4, 0, 0.2, 1] },
+            }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="ec-loader__top">
@@ -120,20 +136,33 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               </div>
 
               <div className="ec-loader__percent">
-                {String(progress).padStart(2, '0')}
+                <motion.span className="ec-loader__percent-value">
+                  {percentText}
+                </motion.span>
                 <span>%</span>
               </div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div className="ec-loader__status-row">
-                <span className="ec-loader__stage">{stageLabel}</span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={stageLabel}
+                    className="ec-loader__stage"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    {stageLabel}
+                  </motion.span>
+                </AnimatePresence>
                 <span>Tiranë • Shqipëri</span>
               </div>
               <div className="ec-loader__track">
-                <div
+                <motion.div
                   className="ec-loader__fill"
-                  style={{ width: `${progress}%` }}
+                  style={{ scaleX: fillScale }}
                 />
               </div>
             </div>
