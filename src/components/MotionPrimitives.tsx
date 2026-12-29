@@ -1,5 +1,10 @@
-import type { ReactNode } from 'react';
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import { useRef, type ReactNode } from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type HTMLMotionProps,
+} from 'framer-motion';
 
 const FRAMER_EASE: [number, number, number, number] = [0.44, 0, 0.56, 1];
 const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -13,7 +18,7 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export function Reveal({
   children,
   delay = 0,
-  y = 22,
+  y = 26,
   className = '',
   ...rest
 }: RevealProps) {
@@ -22,7 +27,31 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.55, delay, ease: EXPO_EASE }}
+      transition={{ duration: 0.58, delay, ease: EXPO_EASE }}
+      className={className}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Exact OpenBrief card entrance: translateY(64px) + scale(0.95) -> crisp settle.
+ */
+export function ScaleUpReveal({
+  children,
+  delay = 0,
+  className = '',
+  ...rest
+}: RevealProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 64, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.65, delay, ease: EXPO_EASE }}
+      style={{ willChange: 'transform, opacity' }}
       className={className}
       {...rest}
     >
@@ -40,7 +69,7 @@ interface StaggerGridProps {
 export function StaggerGrid({
   children,
   className = '',
-  stagger = 0.08,
+  stagger = 0.09,
 }: StaggerGridProps) {
   return (
     <motion.div
@@ -72,17 +101,42 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 54, scale: 0.95 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: EXPO_EASE },
+          scale: 1,
+          transition: { duration: 0.62, ease: EXPO_EASE },
         },
       }}
+      style={{ willChange: 'transform, opacity' }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+export function ParallaxBox({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
+
+  return (
+    <div ref={ref} className={className} style={{ overflow: 'hidden' }}>
+      <motion.div style={{ y, height: '100%', width: '100%' }}>
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
