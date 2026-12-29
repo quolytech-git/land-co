@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT_INFO, NAV_LINKS } from '../data/siteData';
+import { ExternalLink, Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { COMPANY_INFO, EXTERNAL_LINKS, NAV_LINKS } from '../data/landcoData';
 import { LogoMark } from './LogoMark';
 import { PillButton } from './PillButton';
 import { TwoToneHeading } from './TwoToneHeading';
@@ -10,7 +10,6 @@ export function Footer() {
   return (
     <footer className="ec-page-wrap ec-footer-wrap">
       <div className="ec-footer-box">
-        {/* Large subtle geometric watermark of Ecovanta pie mark */}
         <svg
           className="ec-footer-watermark"
           viewBox="0 0 32 32"
@@ -29,36 +28,52 @@ export function Footer() {
 
         <div className="ec-footer-top">
           <div className="ec-footer-brand">
-            <Link to="/" aria-label="Ecovanta Home" style={{ width: 'fit-content' }}>
+            <Link
+              to="/"
+              aria-label="Land & Co Shtëpi"
+              style={{ width: 'fit-content' }}
+            >
               <LogoMark variant="light" size={26} />
             </Link>
 
             <TwoToneHeading
               as="h3"
-              lead="Clear guidance for"
-              muted="a brighter energy future."
+              lead="Konsulencë, projektim dhe"
+              muted="teknologji gjeodezike që nga 1996."
               tone="dark"
             />
 
             <div className="ec-footer-contact-list">
               <a
-                href={CONTACT_INFO.emailHref}
+                href={COMPANY_INFO.emailHref}
                 className="ec-footer-contact-link"
               >
                 <Mail size={15} color="#c8f169" />
-                <span>{CONTACT_INFO.email}</span>
+                <span>{COMPANY_INFO.email}</span>
               </a>
               <a
-                href={CONTACT_INFO.phoneHref}
+                href={COMPANY_INFO.phoneHref}
                 className="ec-footer-contact-link"
               >
                 <Phone size={15} color="#c8f169" />
-                <span>{CONTACT_INFO.phone}</span>
+                <span>{COMPANY_INFO.phone}</span>
               </a>
               <span className="ec-footer-contact-link">
-                <MapPin size={15} color="#c8f169" />
-                <span>{CONTACT_INFO.address}</span>
+                <MapPin size={15} color="#c8f169" style={{ flexShrink: 0 }} />
+                <span>Adresa (footer): {COMPANY_INFO.footerAddress}</span>
               </span>
+              <a
+                href={EXTERNAL_LINKS.googleMapsFull}
+                target="_blank"
+                rel="noreferrer"
+                className="ec-footer-contact-link"
+              >
+                <Globe size={15} color="#c8f169" style={{ flexShrink: 0 }} />
+                <span>
+                  Google Maps: {COMPANY_INFO.mapsAddress} (shih shënimin te{' '}
+                  <strong style={{ color: 'var(--ec-lime)' }}>Kontakt</strong>)
+                </span>
+              </a>
             </div>
           </div>
 
@@ -66,25 +81,25 @@ export function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <TwoToneHeading
                 as="h2"
-                lead="Switch to solar with confidence."
-                muted="Clean energy, clearly planned."
+                lead="Rrjeti SATNET, projekte dhe"
+                muted="instrumente profesionale."
                 tone="dark"
               />
               <p className="ec-footer-right__sub">
-                Explore tailored solar and battery options for your home or
-                commercial property with clear advice from day one.
+                Referenca të kontratave publike 1996–2018, shërbime GNSS në
+                kohë reale dhe katalogu i instrumenteve LaserTech e Topcon.
               </p>
             </div>
 
             <div className="ec-footer-right__actions">
               <PillButton
-                label="Get a Free Solar Quote"
-                to="/contact"
+                label="Regjistrim SATNET"
+                to="/satnet"
                 variant="light"
               />
               <PillButton
-                label="Explore Our Services"
-                to="/services"
+                label="Shiko Projektet"
+                to="/projekte"
                 variant="glass"
               />
             </div>
@@ -99,75 +114,82 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/faq">FAQ</Link>
+              <Link to="/produkte-topcon">Topcon (Katalog shtesë)</Link>
             </li>
           </ul>
 
           <div className="ec-footer-socials">
             <a
-              href="https://instagram.com"
+              href={EXTERNAL_LINKS.portal}
               target="_blank"
               rel="noreferrer"
               className="ec-social-btn"
-              aria-label="Ecovanta on Instagram"
+              title="Portali web2.landcoal.com (përmbajtja nuk u verifikua)"
+              aria-label="Portali i kompanisë"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
+              <ExternalLink size={15} />
             </a>
             <a
-              href="https://linkedin.com"
+              href={EXTERNAL_LINKS.facebook}
               target="_blank"
               rel="noreferrer"
               className="ec-social-btn"
-              aria-label="Ecovanta on LinkedIn"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-            <a
-              href="https://x.com"
-              target="_blank"
-              rel="noreferrer"
-              className="ec-social-btn"
-              aria-label="Ecovanta on X"
+              aria-label="Land & Co në Facebook"
             >
               <svg
-                width="14"
-                height="14"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
               >
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5Z" />
               </svg>
             </a>
             <a
-              href="https://youtube.com"
+              href={EXTERNAL_LINKS.googleMapsShort}
               target="_blank"
               rel="noreferrer"
               className="ec-social-btn"
-              aria-label="Ecovanta on YouTube"
+              title="Vendndodhja në Google Maps"
+              aria-label="Land & Co në Google Maps"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                <path d="m10 15 5-3-5-3v6Z" />
-              </svg>
+              <MapPin size={15} />
             </a>
           </div>
         </div>
       </div>
 
       <div className="ec-subfooter">
-        <span>© 2026 Ecovanta. All rights reserved.</span>
+        <span>
+          {COMPANY_INFO.legalName} &bull; Faqja zyrtare:{' '}
+          <a
+            href={EXTERNAL_LINKS.officialSite}
+            target="_blank"
+            rel="noreferrer"
+            style={{ textDecoration: 'underline' }}
+          >
+            landcoal.com
+          </a>
+        </span>
         <div className="ec-subfooter__legal">
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <a
+            href={EXTERNAL_LINKS.shop}
+            target="_blank"
+            rel="noreferrer"
+            title="Përmbajtja e dyqanit nuk ishte e aksesueshme gjatë dokumentimit"
+          >
+            Dyqani (shop.landcoal.com)
+          </a>
+          <a
+            href={EXTERNAL_LINKS.portal}
+            target="_blank"
+            rel="noreferrer"
+            title="Përmbajtja e portalit nuk u verifikua"
+          >
+            Portali (web2.landcoal.com)
+          </a>
+          <Link to="/kontakt">Kontakt &amp; Adresa</Link>
         </div>
       </div>
     </footer>

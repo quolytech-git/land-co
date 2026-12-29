@@ -3,6 +3,7 @@ import { PillButton } from './PillButton';
 import { TwoToneHeading } from './TwoToneHeading';
 import { CharBlurReveal } from './TextAnimations';
 import { Reveal } from './MotionPrimitives';
+import { COMPANY_INFO } from '../data/landcoData';
 import './LayoutSections.css';
 
 interface CtaBannerProps {
@@ -29,14 +30,14 @@ export function CtaBanner({
   headingMuted,
   italicWord,
   description,
-  ctaLabel = 'Get a Free Solar Quote',
-  ctaTo = '/contact',
+  ctaLabel = 'Na kontaktoni',
+  ctaTo = '/kontakt',
   secondaryLabel,
   secondaryTo,
-  disclaimer = 'No-obligation introductory consultation. Availability and service area must be confirmed.',
-  glassBadgeTitle = 'Consultation Clarity',
-  glassBadgeValue = '100% Custom',
-  glassBadgeNote = 'Modeled from your real roof & electricity profile.',
+  disclaimer = 'Për konfirmimin e ofertave, tarifave, adresës dhe stokut të produkteve, kontaktoni drejtpërdrejt Land & Co sh.p.k.',
+  glassBadgeTitle = 'Kontakti Zyrtar',
+  glassBadgeValue = COMPANY_INFO.phone,
+  glassBadgeNote = `${COMPANY_INFO.email} • Tiranë, Shqipëri`,
 }: CtaBannerProps) {
   return (
     <section className="ec-page-wrap" style={{ paddingBottom: 32 }}>
