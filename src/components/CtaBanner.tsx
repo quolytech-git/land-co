@@ -1,6 +1,7 @@
 import { EyebrowBadge } from './EyebrowBadge';
 import { PillButton } from './PillButton';
 import { TwoToneHeading } from './TwoToneHeading';
+import { CharBlurReveal } from './TextAnimations';
 import { Reveal } from './MotionPrimitives';
 import './LayoutSections.css';
 
@@ -9,6 +10,7 @@ interface CtaBannerProps {
   eyebrow: string;
   headingLead: string;
   headingMuted: string;
+  italicWord?: string;
   description: string;
   ctaLabel?: string;
   ctaTo?: string;
@@ -25,6 +27,7 @@ export function CtaBanner({
   eyebrow,
   headingLead,
   headingMuted,
+  italicWord,
   description,
   ctaLabel = 'Get a Free Solar Quote',
   ctaTo = '/contact',
@@ -53,9 +56,16 @@ export function CtaBanner({
               as="h2"
               lead={headingLead}
               muted={headingMuted}
+              italicWord={italicWord}
               tone="dark"
             />
-            <p className="ec-cta-banner__desc">{description}</p>
+            <CharBlurReveal
+              as="p"
+              text={description}
+              className="ec-cta-banner__desc"
+              slideY={8}
+              staggerMs={9}
+            />
             <div className="ec-cta-banner__actions">
               <PillButton label={ctaLabel} to={ctaTo} variant="light" />
               {secondaryLabel && secondaryTo && (

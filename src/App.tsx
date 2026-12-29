@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { LoadingScreen } from './components/LoadingScreen';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -70,6 +71,7 @@ export function App() {
   return (
     <BrowserRouter>
       <LoadingScreen />
+      <ScrollProgressBar />
       <ScrollToTop />
       <Navbar />
       <main>
