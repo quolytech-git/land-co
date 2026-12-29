@@ -1,0 +1,144 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { EyebrowBadge } from './EyebrowBadge';
+import { LogoMark } from './LogoMark';
+import './LoadingScreen.css';
+
+interface LoadingScreenProps {
+  onComplete?: () => void;
+}
+
+const STAGES = [
+  'Calibrating solar irradiance',
+  'Preparing clean energy blueprint',
+  'Ecovanta ready',
+];
+
+export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const prefersReduced = useReducedMotion();
+  const [progress, setProgress] = useState(prefersReduced ? 100 : 0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      const t = window.setTimeout(() => {
+        setVisible(false);
+        onComplete?.();
+      }, 220);
+      return () => window.clearTimeout(t);
+    }
+
+    document.body.style.overflow = 'hidden';
+    const start = performance.now();
+    const duration = 1450;
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const elapsed = Math.min((now - start) / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      const next = Math.round(eased * 100);
+      setProgress(next);
+
+      if (elapsed < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        window.setTimeout(() => {
+          setVisible(false);
+          document.body.style.overflow = '';
+          onComplete?.();
+        }, 260);
+      }
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = '';
+    };
+  }, [prefersReduced, onComplete]);
+
+  const stageLabel =
+    progress < 42 ? STAGES[0] : progress < 92 ? STAGES[1] : STAGES[2];
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          className="ec-loader"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading Ecovanta"
+          initial={{ y: 0, opacity: 1 }}
+          exit={{
+            y: '-100%',
+            opacity: 0.96,
+            transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+          }}
+        >
+          <motion.div
+            className="ec-loader__glow"
+            animate={{ scale: [0.95, 1.08, 1], opacity: [0.75, 1, 0.9] }}
+            transition={{ duration: 2.2, repeat: Infinity, repeatType: 'reverse' }}
+          />
+
+          <svg className="ec-loader__watermark" viewBox="0 0 32 32" fill="none">
+            <path
+              d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14H16V2Z"
+              fill="#ffffff"
+            />
+            <path
+              d="M18.2 2.18C24.32 3.04 28.96 7.68 29.82 13.8H18.2V2.18Z"
+              fill="#c8f169"
+            />
+          </svg>
+
+          <motion.div
+            className="ec-loader__card ec-glass-dark"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="ec-loader__top">
+              <LogoMark variant="light" size={24} />
+              <EyebrowBadge label="SOLAR READY" tone="dark" dot="lime" />
+            </div>
+
+            <div className="ec-loader__ring-wrap">
+              <div className="ec-loader__orbit">
+                <motion.div
+                  className="ec-loader__orbit-arc"
+                  animate={{ rotate: 360 }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    ease: 'linear',
+                  }}
+                />
+                <LogoMark variant="light" size={30} showWordmark={false} />
+              </div>
+
+              <div className="ec-loader__percent">
+                {String(progress).padStart(2, '0')}
+                <span>%</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="ec-loader__status-row">
+                <span className="ec-loader__stage">{stageLabel}</span>
+                <span>Texas Clean Energy</span>
+              </div>
+              <div className="ec-loader__track">
+                <div
+                  className="ec-loader__fill"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
