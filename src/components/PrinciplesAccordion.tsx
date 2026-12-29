@@ -24,42 +24,45 @@ interface PrincipleItem {
 const PRINCIPLES: PrincipleItem[] = [
   {
     index: '01',
-    label: 'ACCOUNTABLE CRAFT',
-    title: 'Certified in-house engineering & installation oversight',
-    statBadge: '4.9/5 Homeowner Rating',
-    statValue: '100%',
-    statCaption: 'Advisor & engineering continuity from site check to PTO.',
-    kpi: '500+',
+    label: 'HISTORIA & CERTIFIKIMET',
+    title: 'Land&Co sh.p.k. — krijuar në vitin 1996 me ISO të deklaruara',
+    statBadge: 'Deklaruar në website',
+    statValue: '1996',
+    statCaption:
+      'Teksti historik përmend "24 vjet eksperiencë" (formulim i faqes origjinale).',
+    kpi: 'ISO 9001 & 14001',
     description:
-      'You work with one accountable planning and installation team—never handed off to anonymous third-party call centers after signing.',
-    ctaLabel: 'Meet Our Team',
-    ctaTo: '/about',
+      'Standardet ISO 9001:2015 (menaxhimi i cilësisë) dhe ISO 14001:2015 (menaxhimi mjedisor) raportohen sipas faqes; dokumentet nuk janë kontrolluar në regjistra të pavarur.',
+    ctaLabel: 'Rreth Nesh',
+    ctaTo: '/rreth-nesh',
   },
   {
     index: '02',
-    label: 'PROVEN HARDWARE',
-    title: 'Tier-1 N-type solar modules built for Texas heat',
-    statBadge: '25-Year Linear Warranty',
-    statValue: '22.4%',
-    statCaption: 'High-yield monocrystalline efficiency with low thermal loss.',
-    kpi: '87.4%',
+    label: 'RRJETI SATNET CORS',
+    title: 'Mbulimi në Shqipëri, Kosovë e Maqedoni të Veriut & prova 3-ditore',
+    statBadge: 'Kërkon konfirmim me kompaninë',
+    statValue: '1–2 cm',
+    statCaption:
+      'Saktësia e deklaruar RTK në plan dhe lartësi (DGPS: 20–50 cm).',
+    kpi: '3 ditë provë',
     description:
-      'We specify matte-black architectural modules and microinverter or hybrid string options vetted for sustained afternoon heat.',
-    ctaLabel: 'Explore Solar Services',
-    ctaTo: '/services',
+      'Faqja publikon periudhë prove 3-ditore për regjistrime të reja dhe akses falas 1-vjeçar me blerjen e GPS nga Land & Co. Oferta aktuale duhet konfirmuar me kompaninë.',
+    ctaLabel: 'Shiko SATNET',
+    ctaTo: '/satnet',
   },
   {
     index: '03',
-    label: 'FUTURE READINESS',
-    title: 'Storage, backup & EV charging planned from day one',
-    statBadge: 'LFP Safe Chemistry',
-    statValue: '37.2%',
-    statCaption: 'Average evening self-consumption lift with paired storage.',
-    kpi: 'Sub-1s',
+    label: 'TARIFAT E RRJETIT',
+    title: 'Paketat RTK + DGPS (1 ditë / 1 muaj) & të dhënat statike RINEX',
+    statBadge: 'Çmime pa TVSH',
+    statValue: '10 USD',
+    statCaption:
+      'Paketa 1-ditore RTK + DGPS; paketa 1-mujore publikohet me 100.00 USD.',
+    kpi: '100 USD / muaj',
     description:
-      'Even if you start with rooftop solar alone, we design panel and inverter headroom so adding batteries later stays effortless.',
-    ctaLabel: 'See Battery Storage',
-    ctaTo: '/services/battery-storage',
+      'Çmimet janë shifra të publikuara në faqe (jo ofertë e verifikuar aktualisht). Përfshihen edhe të dhëna statike RINEX dhe konfigurime të posaçme sipas projektit.',
+    ctaLabel: 'Shërbim Rrjeti',
+    ctaTo: '/sherbim-rrjeti',
   },
 ];
 
@@ -75,18 +78,18 @@ export function PrinciplesAccordion() {
         <Reveal>
           <div className="ec-section-head">
             <div className="ec-section-head__left">
-              <EyebrowBadge label="PRINCIPLES" tone="light" dot="ink" />
+              <EyebrowBadge label="PËRMBLEDHJE E VERIFIKUAR" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
-                lead="Three guiding principles"
-                muted="behind every system we build"
-                italicWord="principles"
+                lead="Tre shtylla kryesore"
+                muted="sipas dokumentacionit të faqes"
+                italicWord="shtylla"
               />
             </div>
             <div className="ec-section-head__right">
               <CharBlurReveal
                 as="p"
-                text="Expand any principle below to inspect the engineering benchmarks behind our installations."
+                text="Klikoni çdo rresht për të parë të dhënat e publikuara dhe shënimet e verifikimit për çdo shërbim."
                 slideY={8}
                 staggerMs={10}
               />

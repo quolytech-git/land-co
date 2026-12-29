@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { MEDIA } from '../data/media';
-import { PROJECTS } from '../data/siteData';
+import { PROJECTS_LIST } from '../data/landcoData';
 import { EyebrowBadge } from './EyebrowBadge';
 import { TwoToneHeading } from './TwoToneHeading';
 import { Reveal } from './MotionPrimitives';
 import './EvermindCards.css';
 
-const FAN_AVATARS = [
-  { src: MEDIA.avatarSarah, alt: 'Sarah Whitman' },
-  { src: MEDIA.avatarDaniel, alt: 'Daniel Okafor' },
-  { src: MEDIA.avatarPriya, alt: 'Priya Nair' },
+const PROJECT_IMAGES = [
+  MEDIA.gnssRtkSurveyor,
+  MEDIA.aerialFacility,
+  MEDIA.architectureModern,
+  MEDIA.industrialWarehouse,
+  MEDIA.hardwareDetail,
+  MEDIA.civilEngineeringRoad,
+  MEDIA.fieldConsultation,
+  MEDIA.roofSurvey,
+  MEDIA.precisionMounting,
+  MEDIA.photovoltaicField,
 ];
+
+const INSTITUTIONAL_PILLS = ['ASIG', 'BE', 'OSBE', 'ARRSH'];
 
 export function SolarStoriesCarousel() {
   const [offsetX, setOffsetX] = useState(0);
@@ -66,23 +75,23 @@ export function SolarStoriesCarousel() {
         <Reveal>
           <div className="ec-carousel-head">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <EyebrowBadge label="CUSTOMER STORIES" tone="light" dot="ink" />
+              <EyebrowBadge label="PROJEKTET E PUBLIKUARA" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
-                lead="Real installations,"
-                muted="built for lasting output"
-                italicWord="lasting"
+                lead="Referenca kontratash"
+                muted="ndër vite (1996–2018)"
+                italicWord="kontratash"
               />
 
-              {/* Evermind Fanned Overlapping Social Proof Stack */}
+              {/* Fanned Institutional Client Stack */}
               <div ref={fanRef} className="ec-avatar-fan-wrap">
                 <div
                   className="ec-avatar-fan"
-                  aria-label="4.9 out of 5 customer rating"
+                  aria-label="Klientë institucionalë"
                 >
-                  {FAN_AVATARS.map((av, idx) => (
+                  {INSTITUTIONAL_PILLS.slice(0, 3).map((label, idx) => (
                     <motion.div
-                      key={av.alt}
+                      key={label}
                       className="ec-avatar-fan__pill"
                       initial={{ left: 132, opacity: 0.7 }}
                       animate={
@@ -96,18 +105,25 @@ export function SolarStoriesCarousel() {
                         damping: 22,
                         delay: idx * 0.06,
                       }}
-                      style={{ zIndex: idx + 1 }}
+                      style={{
+                        zIndex: idx + 1,
+                        backgroundColor: 'var(--ec-dark)',
+                        color: 'var(--ec-white)',
+                        display: 'grid',
+                        placeItems: 'center',
+                        fontSize: 11,
+                        fontWeight: 600,
+                      }}
                     >
-                      <img src={av.src} alt={av.alt} loading="lazy" />
+                      {label}
                     </motion.div>
                   ))}
 
                   <div
                     className="ec-avatar-fan__pill ec-avatar-fan__star"
-                    style={{ left: 132, width: 74, zIndex: 5 }}
+                    style={{ left: 132, width: 82, zIndex: 5 }}
                   >
-                    <Star size={13} fill="#0e0f0c" strokeWidth={1.6} />
-                    <span>4.9/5</span>
+                    <span>10 Projekte</span>
                   </div>
                 </div>
 
@@ -118,7 +134,7 @@ export function SolarStoriesCarousel() {
                     color: 'var(--ec-body)',
                   }}
                 >
-                  Trusted across 500+ planned Texas homes &amp; commercial sites
+                  Raportuar sipas faqes publike të Land &amp; Co (1996–2018)
                 </span>
               </div>
             </div>
@@ -130,7 +146,7 @@ export function SolarStoriesCarousel() {
                 onClick={handlePrev}
                 disabled={!canPrev}
                 className="ec-carousel-btn"
-                aria-label="Previous project story"
+                aria-label="Projekti i mëparshëm"
                 style={{ opacity: canPrev ? 1 : 0.45 }}
               >
                 <ArrowLeft size={17} />
@@ -141,7 +157,7 @@ export function SolarStoriesCarousel() {
                 onClick={handleNext}
                 disabled={!canNext}
                 className="ec-carousel-btn"
-                aria-label="Next project story"
+                aria-label="Projekti tjetër"
                 style={{ opacity: canNext ? 1 : 0.45 }}
               >
                 <ArrowRight size={17} />
@@ -167,10 +183,13 @@ export function SolarStoriesCarousel() {
             animate={{ x: -offsetX }}
             transition={{ type: 'spring', stiffness: 240, damping: 28 }}
           >
-            {PROJECTS.map((project) => (
+            {PROJECTS_LIST.map((project, idx) => (
               <article key={project.id} className="ec-story-slide">
                 <div className="ec-story-slide__media">
-                  <img src={project.image} alt={project.title} />
+                  <img
+                    src={PROJECT_IMAGES[idx % PROJECT_IMAGES.length]}
+                    alt={`${project.year} — ${project.client}`}
+                  />
                   <div className="ec-story-slide__scrim" />
                   <div
                     style={{
@@ -184,10 +203,10 @@ export function SolarStoriesCarousel() {
                     }}
                   >
                     <span className="ec-glass-chip ec-glass-dark">
-                      {project.category}
+                      {project.year}
                     </span>
                     <span className="ec-glass-chip ec-glass-frost">
-                      {project.capacity}
+                      {project.category}
                     </span>
                   </div>
                 </div>
@@ -207,17 +226,17 @@ export function SolarStoriesCarousel() {
                       color: 'var(--ec-muted)',
                     }}
                   >
-                    {project.location}
+                    Klienti / Institucioni
                   </span>
-                  <h4 style={{ color: 'var(--ec-ink)' }}>{project.title}</h4>
+                  <h4 style={{ color: 'var(--ec-ink)' }}>{project.client}</h4>
                   <p style={{ fontSize: 14, lineHeight: 1.55 }}>
-                    {project.summary}
+                    {project.work}
                   </p>
                 </div>
 
                 <div className="ec-story-slide__foot">
-                  <Link to="/projects" className="ec-story-link">
-                    <span>Explore project</span>
+                  <Link to="/projekte" className="ec-story-link">
+                    <span>Shiko në Projekte</span>
                     <span className="ec-story-link__circle" aria-hidden="true">
                       <ArrowRight size={15} />
                     </span>
