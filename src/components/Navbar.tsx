@@ -101,7 +101,7 @@ export function Navbar() {
           compactActive ? 'ec-nav-shell--compact' : ''
         }`}
         animate={{
-          maxWidth: compactActive ? 820 : 1360,
+          maxWidth: compactActive ? 860 : 1360,
           borderRadius: compactActive ? 34 : 22,
         }}
         transition={{
