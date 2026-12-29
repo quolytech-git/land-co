@@ -5,6 +5,9 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
+  /* Fixed height: the shell can shrink, or open the mega menu and drawer,
+     without moving the page content underneath while scrolling. */
+  height: 82px;
   padding: 12px var(--page-gutter) 0;
   pointer-events: none;
 }
@@ -281,6 +284,12 @@
 
 .ec-nav-drawer {
   border-top: 1px solid var(--ec-border-light);
+}
+
+.ec-nav-drawer__scroll {
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 14px 18px 20px;
   display: flex;
   flex-direction: column;
@@ -327,6 +336,10 @@
 }
 
 @media (max-width: 809px) {
+  .ec-nav-outer {
+    height: 74px;
+  }
+
   .ec-nav-bar {
     height: 60px;
     padding: 0 10px 0 16px;

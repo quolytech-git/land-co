@@ -379,63 +379,65 @@ export function Navbar() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               style={{ overflow: 'hidden' }}
             >
-              {NAV_LINKS.map((item) => {
-                const active = isRouteActive(item.path);
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setOpenDrawerPath(null)}
-                    className={`ec-nav-drawer__link ${
-                      active ? 'ec-nav-drawer__link--active' : ''
-                    }`}
-                  >
-                    <div>
-                      <div
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: 17,
-                          fontWeight: 500,
-                        }}
-                      >
-                        {item.label}
+              <div className="ec-nav-drawer__scroll" data-lenis-prevent>
+                {NAV_LINKS.map((item) => {
+                  const active = isRouteActive(item.path);
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setOpenDrawerPath(null)}
+                      className={`ec-nav-drawer__link ${
+                        active ? 'ec-nav-drawer__link--active' : ''
+                      }`}
+                    >
+                      <div>
+                        <div
+                          style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 17,
+                            fontWeight: 500,
+                          }}
+                        >
+                          {item.label}
+                        </div>
+                        <div style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
+                          {item.subtitle}
+                        </div>
                       </div>
-                      <div style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                        {item.subtitle}
-                      </div>
+                      {active && <span className="ec-nav-drawer__dot" />}
+                    </Link>
+                  );
+                })}
+
+                <Link
+                  to="/produkte-topcon"
+                  onClick={() => setOpenDrawerPath(null)}
+                  className="ec-nav-drawer__link"
+                >
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 17,
+                        fontWeight: 500,
+                      }}
+                    >
+                      Topcon (Katalog shtesë)
                     </div>
-                    {active && <span className="ec-nav-drawer__dot" />}
-                  </Link>
-                );
-              })}
+                    <div style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
+                      Faqe e indeksuar jashtë menusë kryesore
+                    </div>
+                  </div>
+                </Link>
 
-              <Link
-                to="/produkte-topcon"
-                onClick={() => setOpenDrawerPath(null)}
-                className="ec-nav-drawer__link"
-              >
-                <div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 17,
-                      fontWeight: 500,
-                    }}
-                  >
-                    Topcon (Katalog shtesë)
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                    Faqe e indeksuar jashtë menusë kryesore
-                  </div>
+                <div className="ec-nav-drawer__cta">
+                  <PillButton
+                    label="Akses SATNET"
+                    to="/satnet"
+                    variant="dark"
+                  />
                 </div>
-              </Link>
-
-              <div className="ec-nav-drawer__cta">
-                <PillButton
-                  label="Akses SATNET"
-                  to="/satnet"
-                  variant="dark"
-                />
               </div>
             </motion.div>
           )}
