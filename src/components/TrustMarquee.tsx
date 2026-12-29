@@ -14,7 +14,7 @@ export function TrustMarquee() {
       <div className="ec-marquee-bar">
         <CharBlurReveal
           as="p"
-          text="Markat e lidhura, programet profesionale GIS/CAD dhe bashkëpunimet e publikuara në faqen zyrtare."
+          text="Markat, programet profesionale GIS/CAD dhe projektet me të cilat punojmë."
           className="ec-marquee-label"
           slideY={6}
           staggerMs={10}

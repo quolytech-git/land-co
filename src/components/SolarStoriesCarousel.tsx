@@ -9,17 +9,18 @@ import { TwoToneHeading } from './TwoToneHeading';
 import { Reveal } from './MotionPrimitives';
 import './EvermindCards.css';
 
+// Same order as PROJECTS_LIST.
 const PROJECT_IMAGES = [
   MEDIA.gnssRtkSurveyor,
-  MEDIA.aerialFacility,
-  MEDIA.architectureModern,
   MEDIA.industrialWarehouse,
-  MEDIA.hardwareDetail,
+  MEDIA.architectureModern,
+  MEDIA.gnssRtkSurveyor,
+  MEDIA.industrialWarehouse,
   MEDIA.civilEngineeringRoad,
-  MEDIA.fieldConsultation,
-  MEDIA.roofSurvey,
-  MEDIA.precisionMounting,
-  MEDIA.photovoltaicField,
+  MEDIA.gnssRtkSurveyor,
+  MEDIA.industrialWarehouse,
+  MEDIA.civilEngineeringRoad,
+  MEDIA.architectureModern,
 ];
 
 const INSTITUTIONAL_PILLS = ['ASIG', 'BE', 'OSBE', 'ARRSH'];
@@ -75,7 +76,7 @@ export function SolarStoriesCarousel() {
         <Reveal>
           <div className="ec-carousel-head">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <EyebrowBadge label="PROJEKTET E PUBLIKUARA" tone="light" dot="ink" />
+              <EyebrowBadge label="PROJEKTET TONA" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
                 lead="Referenca kontratash"
@@ -134,7 +135,7 @@ export function SolarStoriesCarousel() {
                     color: 'var(--ec-body)',
                   }}
                 >
-                  Raportuar sipas faqes publike të Land &amp; Co (1996–2018)
+                  Klientë institucionalë dhe ndërkombëtarë
                 </span>
               </div>
             </div>

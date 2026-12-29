@@ -1,5 +1,5 @@
 import { ExternalLink, FileText } from 'lucide-react';
-import { EXTERNAL_LINKS, LASERTECH_DATA } from '../data/landcoData';
+import { LASERTECH_DATA } from '../data/landcoData';
 import { MEDIA } from '../data/media';
 import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
@@ -25,7 +25,7 @@ export function LaserTechPage() {
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.hardwareDetail}
+            src={MEDIA.gnssRtkSurveyor}
             alt="Instrumente matjeje me lazer Laser Technology"
             className="ec-subhero__bg"
           />
@@ -42,7 +42,7 @@ export function LaserTechPage() {
           <div className="ec-subhero__bottom">
             <TwoToneHeading
               as="h1"
-              lead="Laser Technology —"
+              lead="Laser Technology"
               muted="Instrumente matjeje dhe broshura"
               italicWord="Instrumente"
               tone="dark"
@@ -60,7 +60,7 @@ export function LaserTechPage() {
               />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 <PillButton
-                  label="Kontrollo Stokun / Kontakt"
+                  label="Pyet për stokun"
                   to="/kontakt"
                   variant="light"
                 />
@@ -81,7 +81,7 @@ export function LaserTechPage() {
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="MODELET E PREZANTUARA" tone="light" dot="ink" />
+                <EyebrowBadge label="MODELET" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
                   lead="Seria TruPulse"
@@ -135,7 +135,7 @@ export function LaserTechPage() {
         </div>
       </section>
 
-      {/* 3. BROSHURAT, TEKNOLOGJIA & SHËNIM VERIFIKIMI */}
+      {/* 3. BROSHURAT, TEKNOLOGJIA & KËSHILLIM */}
       <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
         <div className="ec-inner">
           <div className="ec-grid-2">
@@ -143,7 +143,7 @@ export function LaserTechPage() {
               <article className="ec-tone-card ec-tone-card--stone" style={{ height: '100%' }}>
                 <EyebrowBadge label="BROSHURAT & LIDHJET" tone="light" dot="ink" />
                 <h3 style={{ color: 'var(--ec-ink)' }}>
-                  Broshura dhe teknologji të përmendura
+                  Broshura dhe teknologji
                 </h3>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {LASERTECH_DATA.brochures.map((b) => (
@@ -183,31 +183,15 @@ export function LaserTechPage() {
                     <span>Faqja e prodhuesit (lasertech.com)</span>
                     <ExternalLink size={14} />
                   </a>
-                  <a
-                    href={`${EXTERNAL_LINKS.officialSite}produkte_lasertech`}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      fontSize: 14,
-                      fontWeight: 600,
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    <span>Faqja burimore Land &amp; Co</span>
-                    <ExternalLink size={14} />
-                  </a>
                 </div>
               </article>
             </Reveal>
 
             <Reveal delay={0.08}>
               <article className="ec-tone-card ec-tone-card--dark" style={{ height: '100%' }}>
-                <EyebrowBadge label="SHËNIM VERIFIKIMI" tone="dark" dot="lime" />
+                <EyebrowBadge label="KËSHILLIM" tone="dark" dot="lime" />
                 <h3 style={{ color: 'var(--ec-white)' }}>
-                  Kontrolli i çmimeve, stokut dhe kompatibilitetit
+                  Çmime, stok dhe këshillim teknik
                 </h3>
                 <p style={{ color: 'var(--ec-white-82)', lineHeight: 1.65 }}>
                   {LASERTECH_DATA.caveat}
@@ -226,7 +210,7 @@ export function LaserTechPage() {
       </section>
 
       <CtaBanner
-        image={MEDIA.precisionMounting}
+        image={MEDIA.civilEngineeringRoad}
         eyebrow="SHITJE, SERVIS & GARANCI"
         headingLead="Kërkoni informacion aktual për"
         headingMuted="instrumentet LaserTech ose Topcon?"

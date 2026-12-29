@@ -1,5 +1,5 @@
 import { MEDIA } from '../data/media';
-import { ABOUT_CONTENT, EXTERNAL_LINKS } from '../data/landcoData';
+import { ABOUT_CONTENT } from '../data/landcoData';
 import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
@@ -25,7 +25,7 @@ export function AboutPage() {
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.architectureModern}
+            src={MEDIA.gnssRtkSurveyor}
             alt="Land & Co konsulencë dhe teknologji gjeodezike"
             className="ec-subhero__bg"
           />
@@ -83,20 +83,7 @@ export function AboutPage() {
                   muted="teknologji gjeopozicionimi"
                   italicWord="gjeopozicionimi"
                 />
-                <p style={{ maxWidth: 680 }}>{ABOUT_CONTENT.history}</p>
-                <div
-                  style={{
-                    padding: '16px 20px',
-                    borderRadius: 16,
-                    backgroundColor: 'var(--ec-stone)',
-                    borderLeft: '3px solid var(--ec-lime)',
-                    fontSize: 14,
-                    color: 'var(--ec-body)',
-                  }}
-                >
-                  <strong>Shënim mbi formulimin historik:</strong>{' '}
-                  {ABOUT_CONTENT.historicalNote}
-                </div>
+                <p style={{ maxWidth: 680 }}>{ABOUT_CONTENT.overview}</p>
               </div>
             </div>
           </Reveal>
@@ -143,13 +130,13 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 3. CERTIFIKIMET E DEKLARUARA NË WEBSITE */}
+      {/* 3. CERTIFIKIMET */}
       <section className="ec-page-wrap" style={{ paddingBottom: 'var(--section-space)' }}>
         <div className="ec-inner">
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="CERTIFIKIMET E DEKLARUARA" tone="light" dot="ink" />
+                <EyebrowBadge label="CERTIFIKIMET" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
                   lead="Standardet ISO dhe"
@@ -196,30 +183,6 @@ export function AboutPage() {
             ))}
           </StaggerGrid>
 
-          <Reveal delay={0.1}>
-            <div
-              style={{
-                marginTop: 20,
-                padding: '18px 22px',
-                borderRadius: 18,
-                backgroundColor: 'var(--ec-stone)',
-                border: '1px solid var(--ec-border-light)',
-                fontSize: 14,
-                color: 'var(--ec-body)',
-              }}
-            >
-              <strong>Shënim verifikimi:</strong>{' '}
-              {ABOUT_CONTENT.certificationsCaveat}{' '}
-              <a
-                href={`${EXTERNAL_LINKS.officialSite}rreth_nesh`}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'underline', color: 'var(--ec-ink)' }}
-              >
-                Burimi: landcoal.com/rreth_nesh
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -233,7 +196,7 @@ export function AboutPage() {
         headingLead="Keni pyetje për projekte"
         headingMuted="ose certifikimet tona?"
         italicWord="projekte"
-        description="Kontaktoni ekipin e Land & Co sh.p.k. për konfirmimin e dokumentacionit dhe shërbimeve."
+        description="Kontaktoni ekipin e Land & Co sh.p.k. për çdo pyetje mbi projektet, certifikimet dhe shërbimet tona."
         ctaLabel="Na kontaktoni"
         ctaTo="/kontakt"
       />

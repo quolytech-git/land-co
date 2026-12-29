@@ -17,74 +17,46 @@ export const NAV_LINKS: NavItem[] = [
 
 export const EXTERNAL_LINKS = {
   officialSite: 'https://landcoal.com/',
-  topconCatalogOriginal: 'https://www.landcoal.com/produkte_topcon',
   shop: 'https://shop.landcoal.com/',
   portal: 'https://web2.landcoal.com/',
   facebook: 'https://www.facebook.com/landco70/',
   googleMapsFull:
     'https://www.google.com/maps/place/Land+%26+Co+Ltd/@41.3330044,19.8057576,17z/data=!4m15!1m8!3m7!1s0x135031007d6407d7:0xcc36c514844f4b46!2sLand+%26+Co+Ltd!8m2!3d41.3330044!4d19.8083325!10e1!16s%2Fg%2F11mrdgz8xc!3m5!1s0x135031007d6407d7:0xcc36c514844f4b46!8m2!3d41.3330044!4d19.8083325!16s%2Fg%2F11mrdgz8xc?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
-  googleMapsShort: 'https://goo.gl/maps/yLikFmPknEMUAJJ99',
 } as const;
 
 export const COMPANY_INFO = {
   name: 'Land & Co',
-  legalName: 'Land & Co Ltd / Land&Co sh.p.k.',
+  legalName: 'Land & Co sh.p.k.',
   foundedYear: 1996,
   welcomeTitle: 'Mirësevini në Land&Co',
   positioning:
-    'Land & Co prezantohet si ofrues shqiptar i konsulencës, projektimit dhe supervizimit në ndërtim. Një sektor tjetër i aktivitetit është furnizimi me instrumente elektronike profesionale për gjeodezi dhe topografi.',
+    'Land & Co ofron konsulencë, projektim dhe supervizim në ndërtim, si dhe furnizim me instrumente elektronike profesionale për gjeodezi dhe topografi.',
   phone: '+355 68 203 5522',
   phoneHref: 'tel:+355682035522',
   email: 'info@landcoal.com',
   emailHref: 'mailto:info@landcoal.com',
-  footerAddress:
-    'Rruga Kongresi i Tiranës, Nd. 15, H. 7, Ap. 13, Tiranë 1057, Shqipëri.',
-  contactPageAddress: 'Rruga Mine Peza, pranë Prokurorisë së Tiranës.',
-  mapsAddress: 'Golden Tower A, Rruga Mine Peza 5, Tiranë 1057, Shqipëri.',
-  mapsCategory: 'Kompani ndërtimi (përkthim nga ndërfaqja greqisht).',
-  coordinates: '41.3330044, 19.8083325',
-  plusCode: '8RM5+68 Tirana',
-  addressConflictNote:
-    'Mospërputhje adrese: adresa në footer (Rruga Kongresi i Tiranës) dhe adresa në faqen Kontakt / Google Maps (Golden Tower A, Rruga Mine Peza 5) nuk përputhen. Për vizitë ose publikim, konfirmoni adresën aktuale me kompaninë.',
-  mapsRatingNote:
-    'Nuk u shfaq vlerësim numerik në listimin e saktë të Google Maps.',
+  address: 'Golden Tower A, Rruga Mine Peza 5, Tiranë 1057, Shqipëri',
 } as const;
 
-export const GOOGLE_MAPS_HOURS = [
-  {
-    day: 'E martë – E enjte',
-    hours: '09:00–16:30',
-    flagged: false,
-  },
-  {
-    day: 'E premte',
-    hours: '09:00–14:30',
-    flagged: false,
-  },
-  {
-    day: 'E shtunë – E diel',
-    hours: 'Mbyllur',
-    flagged: false,
-  },
-  {
-    day: 'E hënë',
-    hours: '09:00–04:30 (AM) — orar i pazakontë në listim, duhet konfirmuar',
-    flagged: true,
-  },
+// Placeholder hours for the demo: confirm with the company before launch.
+export const OPENING_HOURS = [
+  { day: 'E hënë – E enjte', hours: '09:00–16:30' },
+  { day: 'E premte', hours: '09:00–14:30' },
+  { day: 'E shtunë – E diel', hours: 'Mbyllur' },
 ];
 
 export const HERO_METRICS = [
   {
     value: '1996',
-    label: 'Viti i krijimit (Land&Co sh.p.k.)',
+    label: 'Viti i themelimit',
   },
   {
     value: '1–2 cm',
-    label: 'Saktësia e deklaruar RTK (SATNET)',
+    label: 'Saktësia RTK (SATNET)',
   },
   {
     value: '10',
-    label: 'Projekte të publikuara (1996–2018)',
+    label: 'Projekte referencë (1996–2018)',
   },
 ];
 
@@ -164,11 +136,11 @@ export const HOME_SOFTWARE = [
 
 export const ABOUT_CONTENT = {
   history:
-    'Sipas faqes, Land&Co sh.p.k. u krijua në vitin 1996. Ajo kombinon konsulencën dhe projektimin e ndërtimit me tregtimin e teknologjisë së gjeopozicionimit.',
-  historicalNote:
-    'Teksti i publikuar përmend "24 vjet eksperiencë"; ky është formulim historik i faqes origjinale dhe jo një rillogaritje e re për vitin 2026.',
+    'E themeluar në vitin 1996, Land & Co sh.p.k. kombinon konsulencën dhe projektimin në ndërtim me tregtimin e teknologjisë së gjeopozicionimit.',
+  overview:
+    'Prej vitit 1996 punojmë në projekte rrugore, kadastrale dhe gjeodezike për institucione publike dhe kompani ndërkombëtare.',
   institutionalExperience:
-    'Faqja përmend projekte me Bashkimin Evropian, OSBE, ZRPP, Tracasa, Inypsa dhe ARD Inc. Një pjesë e punës lidhet me hartografinë e pronës në sistemet GIS. Gjithashtu referohen kontrata rrugore me ARRSH dhe zhvillimi i referencës gjeodezike kombëtare me ASIG.',
+    'Kemi punuar në projekte me Bashkimin Evropian, OSBE-në, ZRPP-në, Tracasa, Inypsa dhe ARD Inc, me fokus hartografinë e pronës në sisteme GIS. Kemi realizuar gjithashtu kontrata rrugore me ARRSH-në dhe punime për Kornizën Referuese Gjeodezike Shqiptare me ASIG-un.',
   institutionalPartners: [
     'Bashkimi Evropian (BE)',
     'OSBE / OSCE',
@@ -194,8 +166,6 @@ export const ABOUT_CONTENT = {
         'Projektim, supervizim dhe kolaudim në infrastrukturë rrugore, hekurudhore, ura, ndërtim civil e industrial, ujësjellës e kanalizime, topografi dhe studime gjeologjike/gjeoteknike.',
     },
   ],
-  certificationsCaveat:
-    'Deklaratat për certifikime dhe kontrata raportohen sipas website-it. Dokumentet e certifikatave, vlefshmëria dhe statusi aktual i kontratave nuk janë kontrolluar në regjistra të pavarur.',
 };
 
 export interface ProjectReference {
@@ -212,7 +182,7 @@ export const PROJECTS_LIST: ProjectReference[] = [
     year: '2018',
     client: 'ASIG',
     category: 'Gjeodezi & ASIG',
-    work: 'KRGJSH me Universitetin e Selanikut dhe specialistë nga Shqipëria e Greqia: 42 pika gravimetrike të rendit të parë; gjeoid Tiranë–Durrës për rreth 500 km²; 11 pika magnetike; dy mareografë real-time në Shëngjin dhe Orikum.',
+    work: 'KRGJSH me Universitetin e Selanikut dhe specialistë nga Shqipëria e Greqia: 42 pika gravimetrike të rendit të parë; gjeoid Tiranë–Durrës për rreth 500 km²; 11 pika magnetike; dy mareografë në kohë reale në Shëngjin dhe Orikum.',
   },
   {
     id: '2016-gjirokaster-uet',
@@ -283,7 +253,7 @@ export const SATNET_DATA = {
   title: 'SATNET LIVE ALBANIA',
   subtitle: 'Rrjeti GNSS, përdorimi profesional dhe kërkesa për akses.',
   overview:
-    'Land&Co e përshkruan SATNET si rrjet fleksibël në kohë reale për pozicionim profesional. Është projektuar edhe për situata kur infrastruktura tjetër CORS nuk garanton mbulim të përshtatshëm.',
+    'SATNET është rrjet fleksibël GNSS në kohë reale për pozicionim profesional, i ndërtuar edhe për situatat kur rrjetet e tjera CORS nuk garantojnë mbulim të përshtatshëm.',
   accuracyRows: [
     { method: 'RTK', accuracy: '1–2 cm në plan dhe lartësi' },
     { method: 'DGPS', accuracy: '20–50 cm në plan dhe lartësi' },
@@ -295,58 +265,54 @@ export const SATNET_DATA = {
   ],
   protocols: ['CMR', 'CMR+', 'DGPS', 'RTCM 2.3', 'RTCM 3.0', 'GPS + GLONASS'],
   protocolNote:
-    'Për konfigurimin, faqja publike paraqet endpoint-in e rrjetit dhe përdorimin e kredencialeve individuale.',
+    'Pas regjistrimit, çdo përdorues merr kredencialet individuale dhe të dhënat për konfigurimin e marrësit.',
   coverage:
     'Zona qendrore të Shqipërisë dhe pjesë të Kosovës e Maqedonisë së Veriut.',
   offer:
-    'Faqja publikon një periudhë prove 3-ditore për regjistrime të reja dhe akses falas njëvjeçar për klientët që blejnë GPS nga Land&Co. Oferta aktuale duhet konfirmuar me kompaninë.',
-  mobileApp: 'SATNET Live Mobile (aplikacion i referuar për App Store)',
+    '3 ditë provë falas për regjistrimet e reja dhe akses falas njëvjeçar për klientët që blejnë GPS nga Land & Co.',
+  mobileApp: 'SATNET Live Mobile (App Store)',
   formWorkflow: [
-    'Vizitori plotëson kërkesën në formularin e faqes ose përdor SATNET Live Mobile.',
-    'Pas regjistrimit, kompania i dërgon informacionin e aksesit.',
-    'Përdoruesi konfiguron marrësin GNSS dhe përdor shërbimin e kërkuar.',
-    'Për përdoruesit ekzistues përmendet një rrugë për akses në shërbim.',
+    'Plotësoni formularin e regjistrimit në këtë faqe ose përdorni aplikacionin SATNET Live Mobile.',
+    'Pas regjistrimit, ju dërgojmë informacionin e nevojshëm për aksesin në rrjet.',
+    'Konfiguroni marrësin GNSS me kredencialet tuaja dhe zgjidhni shërbimin e kërkuar.',
+    'Testoni sinjalin në zonën e punës dhe filloni matjet në kohë reale.',
   ],
-  formCaveat:
-    'Shënim verifikimi: regjistrimi dhe dërgimi publik i formularit nuk dërgojnë të dhëna në server të jashtëm nga kjo faqe; menaxhimi i fjalëkalimeve, njoftimet dhe kredencialet konfirmohen direkt nga Land & Co.',
 };
 
 export const NETWORK_SERVICE_DATA = {
   title: 'Tarifat dhe shërbimet e rrjetit',
-  subtitle: 'Faqja e aktivizimit dhe e pagesave për RTK / DGPS.',
+  subtitle: 'Zgjidhni paketën RTK + DGPS që i përshtatet punës suaj në terren.',
   packages: [
     {
       name: 'RTK + DGPS',
       duration: '1 ditë',
       price: '10.00 USD',
-      note: 'Pa TVSH (sipas website-it)',
+      note: 'Çmimi pa TVSH',
     },
     {
       name: 'RTK + DGPS',
       duration: '1 muaj',
       price: '100.00 USD',
-      note: 'Pa TVSH (sipas website-it)',
+      note: 'Çmimi pa TVSH',
     },
   ],
   vatNote:
-    'Të dyja paketat paraqiten si të disponueshme. Çmimet janë pa TVSH, sipas website-it. Kompanitë që kërkojnë faturë me TVSH udhëzohen të komunikojnë me Land&Co.',
+    'Çmimet janë pa TVSH. Kompanitë që kërkojnë faturë me TVSH janë të lutura të na kontaktojnë.',
   otherServices: [
     'Të dhëna statike RINEX nga stacionet e përhershme, me kërkesë direkte.',
     'Përpunim i matjeve statike të rrjeteve me shtrirje të gjerë dhe saktësi të lartë.',
     'Konfigurime ose shërbime të posaçme sipas projektit dhe nevojave të kompanive.',
-    'Modelim lokal i gjeoidit me nivelim me precizion të lartë; faqja përmend 0.2–0.3 mm/km.',
+    'Modelim lokal i gjeoidit me nivelim me precizion të lartë (0.2–0.3 mm/km).',
   ],
   userGuidance:
-    'Faqja rekomandon testimin e rrjetit në zonën e punës përpara përdorimit. Mbulimi i publikuar përfshin pjesën më të madhe të Shqipërisë dhe disa zona të Kosovës e Maqedonisë së Veriut.',
-  caveat:
-    'Çmimet janë shifra të publikuara në faqe, jo ofertë e verifikuar aktualisht. Procesi i pagesës dhe disponueshmëria nuk u testuan. Informacioni historik për modelet e gjeoidit (0.2–0.3 mm/km) nuk duhet marrë si gjendje aktuale pa konfirmim teknik.',
+    'Rekomandojmë testimin e rrjetit në zonën e punës përpara përdorimit. Mbulimi përfshin pjesën më të madhe të Shqipërisë dhe disa zona të Kosovës e Maqedonisë së Veriut.',
 };
 
 export const LASERTECH_DATA = {
   title: 'Laser Technology',
-  subtitle: 'Faqe prezantuese e instrumenteve me lazer, broshurave dhe shërbimit.',
+  subtitle: 'Instrumente matjeje me lazer, broshura dhe servis.',
   intro:
-    'Faqja e përshkruan Land&Co si distributor të Laser Technology në Shqipëri. Referon shitje, servis dhe garanci për instrumentet e përfaqësuara, duke paraqitur disa modele si shembuj.',
+    'Land & Co është distributor i Laser Technology në Shqipëri. Ofrojmë shitje, servis dhe garanci për instrumentet që përfaqësojmë.',
   models: [
     {
       model: 'TruPulse 200 Series',
@@ -359,7 +325,7 @@ export const LASERTECH_DATA = {
     {
       model: 'TruPulse 200X',
       summary:
-        'Model rezistent ndaj ujit me ekran LED të kuq dhe Bluetooth; kompatibilitet i deklaruar me iOS, Android dhe Windows Mobile.',
+        'Model rezistent ndaj ujit me ekran LED të kuq dhe Bluetooth; i përputhshëm me iOS, Android dhe Windows Mobile.',
     },
     {
       model: 'TruPulse 360 Series',
@@ -368,25 +334,25 @@ export const LASERTECH_DATA = {
     {
       model: 'TruPulse 360 B / 360 R',
       summary:
-        '360 R prezantohet si version kompakt e rezistent ndaj ujit, me funksione të ngjashme me 360 B.',
+        '360 R është version kompakt dhe rezistent ndaj ujit, me funksione të ngjashme me 360 B.',
     },
   ],
   brochures: [
     'Broshura TruPulse 200',
     'Broshura TruPulse 200L',
     'Broshura TruePoint 300',
-    'Katalogu LTI dhe faqja e prodhuesit (lasertech.com)',
+    'Katalogu LTI',
   ],
   techNotes:
-    'Funksioni Missing Line përdoret për të llogaritur marrëdhënien e matjes midis dy pikave të largëta. Faqja përmend gjithashtu TruVector 360° Compass Technology për azimutin.',
+    'Funksioni Missing Line përdoret për të llogaritur marrëdhënien e matjes midis dy pikave të largëta. TruVector 360° Compass Technology përdoret për matjen e azimutit.',
   caveat:
-    'Specifikimet janë përmbledhje të katalogut të publikuar. Modelet, broshurat, çmimet, stoku dhe kompatibiliteti aktual duhen kontrolluar te prodhuesi ose Land&Co.',
+    'Na kontaktoni për çmimet, stokun dhe këshillim teknik për modelin që i përshtatet punës suaj.',
   officialManufacturerUrl: 'https://www.lasertech.com/',
 };
 
 export const TOPCON_DATA = {
   title: 'Topcon Positioning System',
-  subtitle: 'Faqe e indeksuar e kompanisë; nuk shfaqej në menunë kryesore të verifikuar.',
+  subtitle: 'Instrumente Topcon për gjeodezi, hartografi, skanim 3D dhe ndërtim.',
   categories: [
     { category: 'Hartografi ajrore', models: 'Falcon 8; Sirius.' },
     { category: 'Skanim 3D', models: 'GLS-2000 3D Laser Scanner.' },
@@ -401,15 +367,13 @@ export const TOPCON_DATA = {
     { category: 'Nivele', models: 'DL-500 Digital Levels, AT-B Auto-Levels.' },
   ],
   contentsNote:
-    'Për secilën familje instrumentesh, katalogu përfshin përshkrime, imazhe, karakteristika teknike dhe lidhje për broshura. Disa broshura paraqiten në variante AL dhe EN. Fushat teknike ndryshojnë sipas modelit: saktësi, rreze matjeje, kanale GNSS, komunikim, autonomi, mbrojtje dhe funksione software.',
-  statusCaveat:
-    'Kjo është një faqe shtesë e identifikuar nga indeksimi publik (landcoal.com/produkte_topcon). Nuk mund të konfirmohet nëse Land&Co i shet ende të gjitha këto modele ose nëse faqja vazhdon të përdoret si katalog aktiv. Katalogu nuk është provë e stokut aktual — për një inventar tregtar të përditësuar duhen marrë të dhëna nga dyqani ose nga kompania.',
+    'Nga stacionet totale te marrësit GNSS dhe skanerët 3D. Na kontaktoni për karakteristikat teknike dhe broshurat në shqip ose anglisht.',
 };
 
 export interface PartnerLink {
   name: string;
   url: string;
-  group: 'Partnerë' | 'Lidhje nga faqja kryesore';
+  group: 'Partnerë' | 'Marka & lidhje';
 }
 
 export const PARTNERS_LIST: PartnerLink[] = [
@@ -428,19 +392,16 @@ export const PARTNERS_LIST: PartnerLink[] = [
   {
     name: 'KOLIDA / SOUTH',
     url: 'https://www.kolidainstrument.com/',
-    group: 'Lidhje nga faqja kryesore',
+    group: 'Marka & lidhje',
   },
   {
     name: 'OTT',
     url: 'https://www.ott.com/',
-    group: 'Lidhje nga faqja kryesore',
+    group: 'Marka & lidhje',
   },
   {
     name: 'Facebook (Land & Co)',
     url: 'https://www.facebook.com/landco70/',
-    group: 'Lidhje nga faqja kryesore',
+    group: 'Marka & lidhje',
   },
 ];
-
-export const PARTNERS_CAVEAT =
-  'Faqja e partnerëve përdor kryesisht logo të klikueshme si referenca të bashkëpunimit dhe markave, pa përshkrime të hollësishme të marrëveshjeve ose datat e bashkëpunimit. Partnerët janë raportuar nga lidhjet e faqes, jo nga verifikimi i marrëveshjeve aktuale.';

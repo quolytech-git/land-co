@@ -24,7 +24,7 @@ const PROJECT_CATEGORIES = [
 export function ProjectsPage() {
   usePageMeta(
     'Projekte | Land & Co sh.p.k.',
-    'Referencat e kontratave të publikuara nga Land & Co (1996–2018): ASIG, Prefektura Gjirokastër, ALUIZNI, Tracasa, Albpetrol, Autoriteti Rrugor, BE, ARD Inc, OSBE dhe NMP / SRPP.'
+    'Projektet e realizuara nga Land & Co (1996–2018): ASIG, Prefektura Gjirokastër, ALUIZNI, Tracasa, Albpetrol, Autoriteti Rrugor, BE, ARD Inc, OSBE dhe NMP / SRPP.'
   );
 
   const [filter, setFilter] =
@@ -51,7 +51,7 @@ export function ProjectsPage() {
             <EyebrowBadge label="PROJEKTE" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
-              <span>1996–2018 • 10 Referenca të Publikuara</span>
+              <span>1996–2018 • 10 Projekte Referencë</span>
             </span>
           </div>
 
@@ -59,15 +59,15 @@ export function ProjectsPage() {
             <TwoToneHeading
               as="h1"
               lead="Projektet e"
-              muted="publikuara ndër vite"
-              italicWord="publikuara"
+              muted="realizuara ndër vite"
+              italicWord="realizuara"
               tone="dark"
               trigger="mount"
             />
             <div className="ec-subhero__right">
               <CharBlurReveal
                 as="p"
-                text="Referencat e kontratave sipas viteve dhe klientëve të përmendur në faqen zyrtare të Land & Co."
+                text="Një përzgjedhje e kontratave tona sipas viteve dhe klientëve."
                 className="ec-subhero__desc"
                 trigger="mount"
                 delay={0.2}
@@ -215,9 +215,7 @@ export function ProjectsPage() {
               }}
             >
               <span>
-                Faqja orienton vizitorët drejt portalit të kompanisë për
-                material shtesë dhe modelet 3D (përmbajtja e portalit nuk është
-                verifikuar në inventar).
+                Për materiale të tjera dhe modele 3D, vizitoni portalin tonë.
               </span>
               <a
                 href={EXTERNAL_LINKS.portal}
@@ -245,7 +243,7 @@ export function ProjectsPage() {
 
       {/* 4. CTA BANNER */}
       <CtaBanner
-        image={MEDIA.aerialFacility}
+        image={MEDIA.industrialWarehouse}
         eyebrow="PORTALI & KONTAKTI"
         headingLead="Kërkoni informacion shtesë"
         headingMuted="për kontratat e realizuara?"

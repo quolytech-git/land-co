@@ -15,7 +15,7 @@ const TECHNICAL_SPECS = [
     label: 'Saktësia RTK (SATNET)',
     tag: 'SATNET LIVE ALBANIA',
     detail:
-      'Pozicionim në kohë reale RTK me saktësi të deklaruar 1–2 cm në plan dhe lartësi (DGPS: 20–50 cm), protokollet CMR, CMR+, DGPS, RTCM 2.3 dhe RTCM 3.0.',
+      'Pozicionim në kohë reale RTK me saktësi 1–2 cm në plan dhe lartësi (DGPS: 20–50 cm), protokollet CMR, CMR+, DGPS, RTCM 2.3 dhe RTCM 3.0.',
   },
   {
     id: 'uav',
@@ -29,9 +29,9 @@ const TECHNICAL_SPECS = [
     id: 'geoid',
     number: '0.2–0.3 mm/km',
     label: 'Modelim lokal i gjeoidit',
-    tag: 'SHËRBIM RRJETI (HISTORIK)',
+    tag: 'SHËRBIM RRJETI',
     detail:
-      'Faqja Shërbim Rrjeti përmend modelim lokal të gjeoidit me nivelim me precizion 0.2–0.3 mm/km. Informacioni historik nuk duhet marrë si gjendje aktuale pa konfirmim teknik.',
+      'Modelim lokal i gjeoidit për zona të caktuara, përmes nivelimit me precizion 0.2–0.3 mm/km.',
   },
 ];
 
@@ -60,14 +60,14 @@ export function ImpactShowcase() {
               <EyebrowBadge label="SPECIFIKIME TEKNIKE" tone="dark" dot="lime" />
               <TwoToneHeading
                 as="h2"
-                lead="Parametra të deklaruar"
+                lead="Saktësi e lartë"
                 muted="në gjeodezi dhe hartografi"
-                italicWord="deklaruar"
+                italicWord="lartë"
                 tone="dark"
               />
               <CharBlurReveal
                 as="p"
-                text="Zgjidhni një parametër më poshtë për të parë detajet e deklaruara në faqet publike të Land & Co."
+                text="Zgjidhni një parametër më poshtë për të parë detajet."
                 slideY={8}
                 staggerMs={10}
               />
@@ -113,7 +113,7 @@ export function ImpactShowcase() {
           <div
             className="ec-impact-metrics"
             role="tablist"
-            aria-label="Specifikimet teknike të deklaruara"
+            aria-label="Specifikimet teknike"
           >
             {TECHNICAL_SPECS.map((item) => {
               const isActive = item.id === activeId;

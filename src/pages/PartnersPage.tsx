@@ -1,9 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import {
-  EXTERNAL_LINKS,
-  PARTNERS_CAVEAT,
-  PARTNERS_LIST,
-} from '../data/landcoData';
+import { PARTNERS_LIST } from '../data/landcoData';
 import { MEDIA } from '../data/media';
 import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
@@ -21,11 +17,14 @@ import './HomePage.css';
 import './Subpages.css';
 
 export function PartnersPage() {
-  usePageMeta('Partnerë | Land & Co sh.p.k.', PARTNERS_CAVEAT);
+  usePageMeta(
+    'Partnerë | Land & Co sh.p.k.',
+    'Organizatat partnere dhe prodhuesit e instrumenteve me të cilët bashkëpunon Land & Co.'
+  );
 
   const mainPartners = PARTNERS_LIST.filter((p) => p.group === 'Partnerë');
   const homeLinks = PARTNERS_LIST.filter(
-    (p) => p.group === 'Lidhje nga faqja kryesore'
+    (p) => p.group === 'Marka & lidhje'
   );
 
   return (
@@ -34,7 +33,7 @@ export function PartnersPage() {
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.architectureModern}
+            src={MEDIA.gnssRtkSurveyor}
             alt="Partnerët dhe lidhjet institucionale Land & Co"
             className="ec-subhero__bg"
           />
@@ -60,7 +59,7 @@ export function PartnersPage() {
             <div className="ec-subhero__right">
               <CharBlurReveal
                 as="p"
-                text="Organizatat partnere, prodhuesit e instrumenteve dhe lidhjet e publikuara në faqen zyrtare të Land & Co."
+                text="Organizatat dhe prodhuesit e instrumenteve me të cilët bashkëpunojmë."
                 className="ec-subhero__desc"
                 trigger="mount"
                 delay={0.2}
@@ -83,11 +82,11 @@ export function PartnersPage() {
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="FAQJA PARTNERË" tone="light" dot="ink" />
+                <EyebrowBadge label="PARTNERËT TANË" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
                   lead="Organizata dhe"
-                  muted="marka të publikuara"
+                  muted="marka partnere"
                   italicWord="marka"
                 />
               </div>
@@ -125,11 +124,11 @@ export function PartnersPage() {
             ))}
           </StaggerGrid>
 
-          {/* 3. LIDHJE TË TJERA NGA FAQJA KRYESORE */}
+          {/* 3. MARKA & LIDHJE TË TJERA */}
           <Reveal>
             <div style={{ marginTop: 48, marginBottom: 22 }}>
               <EyebrowBadge
-                label="LIDHJE TË TJERA NGA FAQJA KRYESORE"
+                label="MARKA & LIDHJE TË TJERA"
                 tone="light"
                 dot="ink"
               />
@@ -180,29 +179,6 @@ export function PartnersPage() {
             ))}
           </StaggerGrid>
 
-          <Reveal delay={0.08}>
-            <div
-              style={{
-                marginTop: 24,
-                padding: '18px 22px',
-                borderRadius: 18,
-                backgroundColor: 'var(--ec-stone)',
-                border: '1px solid var(--ec-border-light)',
-                fontSize: 14,
-                color: 'var(--ec-body)',
-              }}
-            >
-              <strong>Shënim mbi lidhjet:</strong> {PARTNERS_CAVEAT}{' '}
-              <a
-                href={`${EXTERNAL_LINKS.officialSite}partner%C3%AB`}
-                target="_blank"
-                rel="noreferrer"
-                style={{ textDecoration: 'underline', color: 'var(--ec-ink)' }}
-              >
-                Burimi: landcoal.com/partnerë
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 

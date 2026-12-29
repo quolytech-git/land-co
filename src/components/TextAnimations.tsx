@@ -1,5 +1,6 @@
 import type { ElementType } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useIntroReady } from '../utils/introReady';
 
 const EXPO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -28,6 +29,7 @@ export function CharBlurReveal({
   staggerMs = 14,
 }: CharBlurRevealProps) {
   const prefersReduced = useReducedMotion();
+  const introReady = useIntroReady();
 
   if (prefersReduced) {
     return <Tag className={className}>{text}</Tag>;
@@ -53,7 +55,7 @@ export function CharBlurReveal({
               style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
               initial={{ opacity: 0.001, y: slideY }}
               {...(trigger === 'mount'
-                ? { animate: { opacity: 1, y: 0 } }
+                ? { animate: introReady ? { opacity: 1, y: 0 } : undefined }
                 : {
                     whileInView: { opacity: 1, y: 0 },
                     viewport: { once: true, amount: 0.2 },
@@ -100,6 +102,7 @@ export function WordSplitHeading({
   className = '',
 }: WordSplitHeadingProps) {
   const prefersReduced = useReducedMotion();
+  const introReady = useIntroReady();
   const leadWords = lead.trim() ? lead.trim().split(/\s+/) : [];
   const mutedWords = muted.trim() ? muted.trim().split(/\s+/) : [];
   const allTokens = [
@@ -139,7 +142,7 @@ export function WordSplitHeading({
               initial={{ opacity: 0.001, y: 24 }}
               {...(trigger === 'mount'
                 ? {
-                    animate: { opacity: 1, y: 0 },
+                    animate: introReady ? { opacity: 1, y: 0 } : undefined,
                   }
                 : {
                     whileInView: { opacity: 1, y: 0 },

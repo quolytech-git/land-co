@@ -17,7 +17,7 @@ export function NotFoundPage() {
       <section className="ec-page-wrap" style={{ paddingBottom: 32 }}>
         <div className="ec-404-box">
           <img
-            src={MEDIA.precisionMounting}
+            src={MEDIA.civilEngineeringRoad}
             alt="Land & Co sfond"
             className="ec-subhero__bg"
             style={{ opacity: 0.36 }}
@@ -25,7 +25,7 @@ export function NotFoundPage() {
           <div className="ec-subhero__scrim" />
 
           <div style={{ position: 'relative', zIndex: 2 }}>
-            <EyebrowBadge label="ERROR 404" tone="dark" dot="lime" trigger="mount" />
+            <EyebrowBadge label="GABIM 404" tone="dark" dot="lime" trigger="mount" />
           </div>
 
           <div className="ec-404-digits" aria-label="404">
@@ -47,8 +47,8 @@ export function NotFoundPage() {
           >
             <TwoToneHeading
               as="h2"
-              lead="Kjo faqe nuk u gjet"
-              muted="në strukturën e website-it"
+              lead="Kjo adresë nuk u gjet"
+              muted="në faqen tonë"
               italicWord="gjet"
               tone="dark"
               trigger="mount"

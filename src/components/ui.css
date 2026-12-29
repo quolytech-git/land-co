@@ -216,7 +216,7 @@
 }
 
 .ec-twotone--light .ec-twotone__muted {
-  color: var(--ec-muted);
+  color: var(--ec-muted-heading);
 }
 
 .ec-twotone--dark .ec-twotone__lead {

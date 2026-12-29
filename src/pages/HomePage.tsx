@@ -11,6 +11,7 @@ import {
   HOME_SERVICES,
   HOME_SOFTWARE,
 } from '../data/landcoData';
+import { useIntroReady } from '../utils/introReady';
 import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
@@ -54,7 +55,7 @@ const GLASS_HIGHLIGHTS = [
     title: 'Ortofoto 3D & Modele Terreni',
     description:
       'Imazhe ajrore me rezolucion 2–5 cm, ortofoto 3D dhe modele të terrenit, përfshirë skanimet me dron për projektin Net Castle.',
-    image: MEDIA.aerialFacility,
+    image: MEDIA.industrialWarehouse,
     tag: 'Fotogrametri',
   },
   {
@@ -75,6 +76,7 @@ export function HomePage() {
     COMPANY_INFO.positioning
   );
 
+  const introReady = useIntroReady();
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -116,7 +118,7 @@ export function HomePage() {
 
             <TwoToneHeading
               as="h1"
-              lead="Mirësevini në Land&Co —"
+              lead="Mirësevini në Land&Co"
               muted="Inxhinieri dhe Gjeodezi"
               italicWord="Gjeodezi"
               tone="dark"
@@ -128,7 +130,7 @@ export function HomePage() {
           <motion.div
             className="ec-hero__bottom"
             initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={introReady ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="ec-hero__copy-col">
@@ -171,7 +173,7 @@ export function HomePage() {
                   ))}
                 </div>
                 <div className="ec-hero__stats-foot">
-                  <span>Sipas inventarit të faqes zyrtare landcoal.com</span>
+                  <span>Standarde të certifikuara</span>
                   <span
                     style={{
                       color: 'var(--ec-lime)',
@@ -217,10 +219,10 @@ export function HomePage() {
                       }}
                     >
                       <span className="ec-pulse-dot" />
-                      <span>ERASMUS GEOBIZ &amp; BURIME</span>
+                      <span>ERASMUS GEOBIZ</span>
                     </span>
                     <span style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
-                      Pjesëmarrje në Erasmus Geobiz • Portali &amp; Dyqani
+                      Partner në projektin Erasmus Geobiz
                     </span>
                   </div>
                 </div>
@@ -246,7 +248,7 @@ export function HomePage() {
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="INVENTARI I SHËRBIMEVE" tone="light" dot="ink" />
+                <EyebrowBadge label="SHËRBIMET TONA" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
                   lead="Tetë fusha shërbimi"
@@ -257,7 +259,7 @@ export function HomePage() {
               <div className="ec-section-head__right">
                 <CharBlurReveal
                   as="p"
-                  text="Fushat e prezantuara në faqen kryesore të Land & Co: nga projektimi civil e fotovoltaikët deri te SATNET dhe UAV."
+                  text="Nga projektimi civil e fotovoltaikët deri te SATNET dhe UAV."
                   slideY={8}
                   staggerMs={8}
                 />
@@ -339,14 +341,13 @@ export function HomePage() {
                 <EyebrowBadge label="MARKA & SOFTWARE" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
-                  lead="Markat e lidhura dhe"
-                  muted="programet e përmendura"
+                  lead="Markat dhe programet"
+                  muted="me të cilat punojmë"
                   italicWord="programet"
                 />
                 <p>
-                  Faqja kryesore e Land &amp; Co liston markat e instrumenteve
-                  profesionale dhe suitat e softuerëve të përdorura në projektim
-                  dhe GIS.
+                  Përfaqësojmë marka të njohura instrumentesh profesionale dhe
+                  punojmë me programet kryesore për projektim dhe GIS.
                 </p>
               </div>
 
@@ -362,7 +363,7 @@ export function HomePage() {
                       marginBottom: 10,
                     }}
                   >
-                    Markat e lidhura
+                    Markat
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {HOME_BRANDS.map((brand) => (
@@ -388,7 +389,7 @@ export function HomePage() {
                       marginBottom: 10,
                     }}
                   >
-                    Programet (Software)
+                    Programet
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {HOME_SOFTWARE.map((sw) => (
@@ -416,12 +417,12 @@ export function HomePage() {
                   dot="lime"
                 />
                 <h3 style={{ color: 'var(--ec-white)' }}>
-                  Pjesëmarrja në projektin Erasmus Geobiz &amp; lidhjet e jashtme
+                  Partner në projektin Erasmus Geobiz
                 </h3>
                 <p style={{ color: 'var(--ec-white-82)' }}>
-                  Faqja përmban një njoftim për pjesëmarrjen në projektin{' '}
-                  <strong>Erasmus Geobiz</strong>, si dhe lidhje drejt rrjetit
-                  SATNET, portalit të kompanisë, dyqanit dhe faqes në Facebook.
+                  Land &amp; Co është partner në projektin{' '}
+                  <strong>Erasmus Geobiz</strong>. Vizitoni edhe portalin dhe
+                  dyqanin tonë online.
                 </p>
               </div>
 
@@ -442,7 +443,7 @@ export function HomePage() {
                   className="ec-contact-info-row ec-glass-dark"
                 >
                   <ExternalLink size={16} color="#c8f169" />
-                  <span>Portali web2.landcoal.com (përmbajtja nuk u verifikua)</span>
+                  <span>Portali (web2.landcoal.com)</span>
                 </a>
                 <a
                   href={EXTERNAL_LINKS.shop}
@@ -451,7 +452,7 @@ export function HomePage() {
                   className="ec-contact-info-row ec-glass-dark"
                 >
                   <ExternalLink size={16} color="#c8f169" />
-                  <span>Dyqani shop.landcoal.com (përmbajtja nuk u hap)</span>
+                  <span>Dyqani (shop.landcoal.com)</span>
                 </a>
               </div>
             </div>
@@ -478,7 +479,7 @@ export function HomePage() {
         headingLead="Keni nevojë për akses SATNET"
         headingMuted="ose instrumente gjeodezike?"
         italicWord="instrumente"
-        description="Kontaktoni Land & Co sh.p.k. për konfirmimin e tarifave, stokut aktual të instrumenteve dhe adresës operative."
+        description="Kontaktoni Land & Co sh.p.k. për tarifat, instrumentet dhe aksesin në rrjet."
         ctaLabel="Na kontaktoni"
         ctaTo="/kontakt"
         secondaryLabel="Tarifat e Rrjetit"

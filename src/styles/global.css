@@ -167,7 +167,8 @@ p {
 }
 
 .ec-section {
-  padding: var(--section-space) 0;
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
 }
 
 .ec-section-tight {

@@ -28,7 +28,7 @@ const FEATURE_POINTS: FeaturePoint[] = [
     title: 'UAV / Hartografi & Projekte 3D',
     description:
       'Imazhe ajrore me rezolucion 2–5 cm, ortofoto 3D dhe modele të terrenit, përfshirë projektin Net Castle në Gjirokastër.',
-    backdrop: MEDIA.aerialFacility,
+    backdrop: MEDIA.industrialWarehouse,
   },
   {
     id: 'monitoring',
@@ -41,8 +41,8 @@ const FEATURE_POINTS: FeaturePoint[] = [
     id: 'instruments',
     title: 'Instrumente LaserTech & Katalogu Topcon',
     description:
-      'Distributor i Laser Technology në Shqipëri (TruPulse 200/360) dhe faqe e indeksuar me instrumente Topcon (GLS-2000, HiPer V, stacione totale).',
-    backdrop: MEDIA.hardwareDetail,
+      'Distributor i Laser Technology në Shqipëri (TruPulse 200/360) dhe instrumente Topcon (GLS-2000, HiPer V, stacione totale).',
+    backdrop: MEDIA.gnssRtkSurveyor,
   },
 ];
 
@@ -70,7 +70,7 @@ export function FeatureGlassShowcase() {
             <div className="ec-section-head__right">
               <CharBlurReveal
                 as="p"
-                text="Zgjidhni një fushë më poshtë për të shqyrtuar përmbledhjen e parametrave të publikuar nga Land & Co."
+                text="Zgjidhni një fushë më poshtë për të parë parametrat kryesorë."
                 slideY={8}
                 staggerMs={9}
               />
@@ -253,7 +253,7 @@ export function FeatureGlassShowcase() {
                         <p style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
                           42 pika gravimetrike të rendit të parë, gjeoid
                           Tiranë–Durrës (~500 km²), 11 pika magnetike dhe 2
-                          mareografë real-time në Shëngjin dhe Orikum.
+                          mareografë në kohë reale në Shëngjin dhe Orikum.
                         </p>
                       </div>
                     </>
@@ -266,15 +266,14 @@ export function FeatureGlassShowcase() {
                         style={{ width: 'fit-content' }}
                       >
                         <span className="ec-pulse-dot" />
-                        <span>Distributor LaserTech &amp; Topcon</span>
+                        <span>LaserTech &amp; Topcon</span>
                       </span>
                       <div style={{ fontSize: 16, fontWeight: 500 }}>
                         TruPulse 200 / 360 &amp; GLS-2000
                       </div>
                       <p style={{ fontSize: 13, color: 'var(--ec-white-82)' }}>
                         Shitje, servis dhe garanci për Laser Technology (Missing
-                        Line, TruVector 360°), plus katalog i indeksuar Topcon
-                        (stoku aktual konfirmohet me kompaninë).
+                        Line, TruVector 360°), si dhe instrumente Topcon.
                       </p>
                     </>
                   )}

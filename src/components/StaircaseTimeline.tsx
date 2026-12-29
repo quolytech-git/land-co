@@ -54,7 +54,7 @@ export function StaircaseTimeline() {
             }}
           >
             <EyebrowBadge
-              label="RRJEDHA E REGJISTRIMIT SATNET"
+              label="SI TË REGJISTROHENI"
               tone="dark"
               dot="lime"
             />
@@ -67,7 +67,7 @@ export function StaircaseTimeline() {
             />
             <CharBlurReveal
               as="p"
-              text="Rrjedha e përshkruar nga faqja publike e SATNET Live Albania — nga kërkesa te konfigurimi i marrësit GNSS."
+              text="Nga kërkesa te matjet në terren: si të filloni me SATNET Live Albania."
               slideY={8}
               staggerMs={10}
             />

@@ -34,8 +34,8 @@ export function CtaBanner({
   ctaTo = '/kontakt',
   secondaryLabel,
   secondaryTo,
-  disclaimer = 'Për konfirmimin e ofertave, tarifave, adresës dhe stokut të produkteve, kontaktoni drejtpërdrejt Land & Co sh.p.k.',
-  glassBadgeTitle = 'Kontakti Zyrtar',
+  disclaimer = 'Na kontaktoni për oferta, tarifa dhe disponueshmërinë e produkteve.',
+  glassBadgeTitle = 'Kontakt',
   glassBadgeValue = COMPANY_INFO.phone,
   glassBadgeNote = `${COMPANY_INFO.email} • Tiranë, Shqipëri`,
 }: CtaBannerProps) {

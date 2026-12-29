@@ -28,7 +28,7 @@ export function NetworkServicePage() {
       <section className="ec-page-wrap">
         <div className="ec-subhero">
           <img
-            src={MEDIA.opticalCellMacro}
+            src={MEDIA.gnssRtkSurveyor}
             alt="Tarifat dhe shërbimet e rrjetit RTK DGPS"
             className="ec-subhero__bg"
           />
@@ -62,7 +62,7 @@ export function NetworkServicePage() {
                 staggerMs={8}
               />
               <PillButton
-                label="Kërko faturë me TVSH / Kontakt"
+                label="Na kontaktoni"
                 to="/kontakt"
                 variant="light"
               />
@@ -77,12 +77,12 @@ export function NetworkServicePage() {
           <Reveal>
             <div className="ec-section-head">
               <div className="ec-section-head__left">
-                <EyebrowBadge label="ÇMIMET E SHFAQURA" tone="light" dot="ink" />
+                <EyebrowBadge label="ÇMIMET" tone="light" dot="ink" />
                 <TwoToneHeading
                   as="h2"
-                  lead="Paketat e publikuara"
+                  lead="Paketat e gatshme"
                   muted="për akses RTK + DGPS"
-                  italicWord="publikuara"
+                  italicWord="gatshme"
                 />
               </div>
               <div className="ec-section-head__right">
@@ -169,29 +169,13 @@ export function NetworkServicePage() {
 
             <Reveal delay={0.08}>
               <article className="ec-tone-card ec-tone-card--dark" style={{ height: '100%' }}>
-                <EyebrowBadge label="UDHËZIMI & VERIFIKIMI" tone="dark" dot="lime" />
+                <EyebrowBadge label="PARA SE TË FILLONI" tone="dark" dot="lime" />
                 <h3 style={{ color: 'var(--ec-white)' }}>
-                  Udhëzimi për përdoruesin dhe konfirmimi teknik
+                  Testoni mbulimin në zonën tuaj të punës
                 </h3>
                 <p style={{ color: 'var(--ec-white-82)' }}>
                   {NETWORK_SERVICE_DATA.userGuidance}
                 </p>
-                <div
-                  style={{
-                    padding: '16px 18px',
-                    borderRadius: 16,
-                    backgroundColor: 'rgba(200, 241, 105, 0.12)',
-                    border: '1px solid rgba(200, 241, 105, 0.3)',
-                    color: 'var(--ec-white-82)',
-                    fontSize: 13.5,
-                    lineHeight: 1.55,
-                  }}
-                >
-                  <strong style={{ color: 'var(--ec-lime)' }}>
-                    Shënim verifikimi:
-                  </strong>{' '}
-                  {NETWORK_SERVICE_DATA.caveat}
-                </div>
               </article>
             </Reveal>
           </div>
@@ -200,12 +184,12 @@ export function NetworkServicePage() {
 
       {/* 4. CTA BANNER */}
       <CtaBanner
-        image={MEDIA.gnssRtkSurveyor}
-        eyebrow="KONFIRMIM TARIFASH"
+        image={MEDIA.civilEngineeringRoad}
+        eyebrow="TARIFA & FATURIM"
         headingLead="Kërkoni faturë me TVSH ose"
         headingMuted="konfigurime të posaçme rrjeti?"
         italicWord="posaçme"
-        description="Kontaktoni Land & Co sh.p.k. për konfirmimin aktual të paketave, pagesave dhe disponueshmërisë."
+        description="Kontaktoni Land & Co sh.p.k. për paketat, pagesat dhe aktivizimin e shërbimit."
         ctaLabel="Na kontaktoni"
         ctaTo="/kontakt"
       />

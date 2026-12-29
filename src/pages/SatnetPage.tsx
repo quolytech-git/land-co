@@ -146,7 +146,7 @@ export function SatnetPage() {
           <StaggerGrid className="ec-grid-2">
             <StaggerItem>
               <article className="ec-tone-card ec-tone-card--dark" style={{ height: '100%' }}>
-                <EyebrowBadge label="SAKTËSIA E DEKLARUAR" tone="dark" dot="lime" />
+                <EyebrowBadge label="SAKTËSIA" tone="dark" dot="lime" />
                 <div className="ec-grid-2" style={{ gap: 12 }}>
                   {SATNET_DATA.accuracyRows.map((row) => (
                     <div
@@ -166,7 +166,7 @@ export function SatnetPage() {
 
                 <div>
                   <div style={{ fontSize: 12, color: 'var(--ec-white-muted)', marginBottom: 8 }}>
-                    PROTOKOLLET E SHËNUARA
+                    PROTOKOLLET
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {SATNET_DATA.protocols.map((p) => (
@@ -207,7 +207,7 @@ export function SatnetPage() {
                     {SATNET_DATA.offer}
                   </p>
                   <span style={{ fontSize: 13, color: 'var(--ec-muted)' }}>
-                    Aplikacion i referuar: {SATNET_DATA.mobileApp}
+                    Aplikacioni: {SATNET_DATA.mobileApp}
                   </span>
                 </div>
               </article>
@@ -233,8 +233,7 @@ export function SatnetPage() {
                   italicWord="akses"
                 />
                 <p style={{ fontSize: 13.5, color: 'var(--ec-muted)' }}>
-                  Fushat e shënuara me * janë të detyrueshme sipas formularit
-                  të publikuar në faqen zyrtare.
+                  Fushat e shënuara me * janë të detyrueshme.
                 </p>
               </div>
 
@@ -249,20 +248,20 @@ export function SatnetPage() {
                     gap: 14,
                   }}
                 >
-                  <EyebrowBadge label="KËRKESA U REGJISTRUA LOKALISHT" tone="light" dot="ink" />
+                  <EyebrowBadge label="KËRKESA U DËRGUA" tone="light" dot="ink" />
                   <h4 style={{ color: 'var(--ec-ink)' }}>
                     Faleminderit, {form.emri} {form.mbiemri}. Kërkesa për{' '}
-                    {form.sherbimi} ({form.gpsModel}) u përgatit.
+                    {form.sherbimi} ({form.gpsModel}) u dërgua.
                   </h4>
-                  <p style={{ fontSize: 14 }}>{SATNET_DATA.formCaveat}</p>
                   <p style={{ fontSize: 14 }}>
-                    Për aktivizim zyrtar, mund të kontaktoni direkt në{' '}
+                    Do t'ju dërgojmë së shpejti informacionin e aksesit. Për
+                    pyetje na kontaktoni në{' '}
                     <strong>info@landcoal.com</strong> ose{' '}
                     <strong>+355 68 203 5522</strong>.
                   </p>
                   <div>
                     <PillButton
-                      label="Fshi / Plotëso përsëri"
+                      label="Dërgo një kërkesë tjetër"
                       onClick={handleReset}
                       variant="dark"
                     />
@@ -521,10 +520,6 @@ export function SatnetPage() {
                       variant="stone"
                     />
                   </div>
-
-                  <p style={{ fontSize: 13, color: 'var(--ec-muted)' }}>
-                    {SATNET_DATA.formCaveat}
-                  </p>
                 </form>
               )}
             </div>

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -11,6 +11,7 @@ import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { IntroReadyContext } from './utils/introReady';
 import {
   getLenis,
   scrollToElement,
@@ -47,8 +48,11 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
+function ScrollManager({ introReady }: { introReady: boolean }) {
+  // `key` changes on every navigation, so clicking the same link again works.
+  const { pathname, hash, key } = useLocation();
+  // Scrolling is locked behind the loading screen: hold anchor jumps until then.
+  const waiting = hash !== '' && !introReady;
 
   // Start smooth scrolling once for the whole app.
   useEffect(() => {
@@ -56,6 +60,7 @@ function ScrollManager() {
   }, []);
 
   useEffect(() => {
+    if (waiting) return;
     if (!hash) {
       scrollToTop();
       return;
@@ -77,7 +82,7 @@ function ScrollManager() {
     };
     find();
     return () => cancelAnimationFrame(frame);
-  }, [pathname, hash]);
+  }, [pathname, hash, key, waiting]);
 
   return null;
 }
@@ -124,16 +129,24 @@ function AppRoutes() {
 }
 
 export function App() {
+  const [introReady, setIntroReady] = useState(false);
+  // Start slightly after the loader begins fading, once the page shows through.
+  const handleLoaded = useCallback(() => {
+    window.setTimeout(() => setIntroReady(true), 250);
+  }, []);
+
   return (
     <BrowserRouter>
-      <LoadingScreen />
+      <LoadingScreen onComplete={handleLoaded} />
       <ScrollProgressBar />
-      <ScrollManager />
+      <ScrollManager introReady={introReady} />
       <Navbar />
       <main>
-        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
-          <AppRoutes />
-        </Suspense>
+        <IntroReadyContext.Provider value={introReady}>
+          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <AppRoutes />
+          </Suspense>
+        </IntroReadyContext.Provider>
       </main>
       <Footer />
     </BrowserRouter>

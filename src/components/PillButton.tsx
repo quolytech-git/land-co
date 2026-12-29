@@ -49,6 +49,16 @@ export function PillButton({
     );
   }
 
+  // In-page anchors go through the router so ScrollManager animates them,
+  // instead of the browser jumping there first.
+  if (href?.startsWith('#')) {
+    return (
+      <Link to={href} className={classes}>
+        {inner}
+      </Link>
+    );
+  }
+
   if (href) {
     return (
       <a href={href} className={classes}>

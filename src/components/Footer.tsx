@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, EXTERNAL_LINKS, NAV_LINKS } from '../data/landcoData';
 import { LogoMark } from './LogoMark';
 import { PillButton } from './PillButton';
@@ -58,21 +58,14 @@ export function Footer() {
                 <Phone size={15} color="#c8f169" />
                 <span>{COMPANY_INFO.phone}</span>
               </a>
-              <span className="ec-footer-contact-link">
-                <MapPin size={15} color="#c8f169" style={{ flexShrink: 0 }} />
-                <span>Adresa (footer): {COMPANY_INFO.footerAddress}</span>
-              </span>
               <a
                 href={EXTERNAL_LINKS.googleMapsFull}
                 target="_blank"
                 rel="noreferrer"
                 className="ec-footer-contact-link"
               >
-                <Globe size={15} color="#c8f169" style={{ flexShrink: 0 }} />
-                <span>
-                  Google Maps: {COMPANY_INFO.mapsAddress} (shih shënimin te{' '}
-                  <strong style={{ color: 'var(--ec-lime)' }}>Kontakt</strong>)
-                </span>
+                <MapPin size={15} color="#c8f169" style={{ flexShrink: 0 }} />
+                <span>{COMPANY_INFO.address}</span>
               </a>
             </div>
           </div>
@@ -86,7 +79,7 @@ export function Footer() {
                 tone="dark"
               />
               <p className="ec-footer-right__sub">
-                Referenca të kontratave publike 1996–2018, shërbime GNSS në
+                Projekte të realizuara 1996–2018, shërbime GNSS në
                 kohë reale dhe katalogu i instrumenteve LaserTech e Topcon.
               </p>
             </div>
@@ -114,7 +107,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/produkte-topcon">Topcon (Katalog shtesë)</Link>
+              <Link to="/produkte-topcon">Produkte Topcon</Link>
             </li>
           </ul>
 
@@ -137,7 +130,7 @@ export function Footer() {
               </svg>
             </a>
             <a
-              href={EXTERNAL_LINKS.googleMapsShort}
+              href={EXTERNAL_LINKS.googleMapsFull}
               target="_blank"
               rel="noreferrer"
               className="ec-social-btn"

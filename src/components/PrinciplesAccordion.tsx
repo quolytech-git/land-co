@@ -25,28 +25,28 @@ const PRINCIPLES: PrincipleItem[] = [
   {
     index: '01',
     label: 'HISTORIA & CERTIFIKIMET',
-    title: 'Land&Co sh.p.k. — krijuar në vitin 1996 me ISO të deklaruara',
-    statBadge: 'Deklaruar në website',
+    title: 'Themeluar në vitin 1996, me certifikime ISO',
+    statBadge: 'Që nga themelimi',
     statValue: '1996',
     statCaption:
-      'Teksti historik përmend "24 vjet eksperiencë" (formulim i faqes origjinale).',
+      'Përvojë në projektim, supervizim dhe gjeodezi.',
     kpi: 'ISO 9001 & 14001',
     description:
-      'Standardet ISO 9001:2015 (menaxhimi i cilësisë) dhe ISO 14001:2015 (menaxhimi mjedisor) raportohen sipas faqes; dokumentet nuk janë kontrolluar në regjistra të pavarur.',
-    ctaLabel: 'Rreth Nesh',
+      'Të certifikuar sipas standardeve ISO 9001:2015 (menaxhimi i cilësisë) dhe ISO 14001:2015 (menaxhimi mjedisor).',
+    ctaLabel: 'Rreth nesh',
     ctaTo: '/rreth-nesh',
   },
   {
     index: '02',
     label: 'RRJETI SATNET CORS',
     title: 'Mbulimi në Shqipëri, Kosovë e Maqedoni të Veriut & prova 3-ditore',
-    statBadge: 'Kërkon konfirmim me kompaninë',
+    statBadge: 'Saktësi në kohë reale',
     statValue: '1–2 cm',
     statCaption:
-      'Saktësia e deklaruar RTK në plan dhe lartësi (DGPS: 20–50 cm).',
+      'Saktësia RTK në plan dhe lartësi (DGPS: 20–50 cm).',
     kpi: '3 ditë provë',
     description:
-      'Faqja publikon periudhë prove 3-ditore për regjistrime të reja dhe akses falas 1-vjeçar me blerjen e GPS nga Land & Co. Oferta aktuale duhet konfirmuar me kompaninë.',
+      '3 ditë provë falas për regjistrimet e reja dhe akses falas njëvjeçar me blerjen e një GPS nga Land & Co.',
     ctaLabel: 'Shiko SATNET',
     ctaTo: '/satnet',
   },
@@ -57,10 +57,10 @@ const PRINCIPLES: PrincipleItem[] = [
     statBadge: 'Çmime pa TVSH',
     statValue: '10 USD',
     statCaption:
-      'Paketa 1-ditore RTK + DGPS; paketa 1-mujore publikohet me 100.00 USD.',
+      'Paketa 1-ditore RTK + DGPS; paketa 1-mujore kushton 100 USD.',
     kpi: '100 USD / muaj',
     description:
-      'Çmimet janë shifra të publikuara në faqe (jo ofertë e verifikuar aktualisht). Përfshihen edhe të dhëna statike RINEX dhe konfigurime të posaçme sipas projektit.',
+      'Ofrojmë edhe të dhëna statike RINEX dhe konfigurime të posaçme sipas projektit.',
     ctaLabel: 'Shërbim Rrjeti',
     ctaTo: '/sherbim-rrjeti',
   },
@@ -78,18 +78,18 @@ export function PrinciplesAccordion() {
         <Reveal>
           <div className="ec-section-head">
             <div className="ec-section-head__left">
-              <EyebrowBadge label="PËRMBLEDHJE E VERIFIKUAR" tone="light" dot="ink" />
+              <EyebrowBadge label="PSE LAND & CO" tone="light" dot="ink" />
               <TwoToneHeading
                 as="h2"
                 lead="Tre shtylla kryesore"
-                muted="sipas dokumentacionit të faqes"
+                muted="të punës sonë"
                 italicWord="shtylla"
               />
             </div>
             <div className="ec-section-head__right">
               <CharBlurReveal
                 as="p"
-                text="Klikoni çdo rresht për të parë të dhënat e publikuara dhe shënimet e verifikimit për çdo shërbim."
+                text="Klikoni çdo rresht për të mësuar më shumë."
                 slideY={8}
                 staggerMs={10}
               />

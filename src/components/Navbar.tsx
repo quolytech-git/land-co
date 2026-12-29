@@ -113,7 +113,7 @@ export function Navbar() {
         }}
         className={`ec-nav-shell ${isScrolled ? 'ec-nav-shell--scrolled' : ''} ${
           compactActive ? 'ec-nav-shell--compact' : ''
-        }`}
+        } ${megaOpen || menuOpen ? 'ec-nav-shell--open' : ''}`}
         animate={{
           maxWidth: compactActive ? 1050 : 1360,
           borderRadius: compactActive ? 34 : 22,
@@ -254,10 +254,10 @@ export function Navbar() {
                     className="ec-nav-mega__link"
                   >
                     <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--ec-ink)' }}>
-                      Topcon Positioning System (Katalog shtesë)
+                      Produkte Topcon
                     </span>
                     <span style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                      Faqe shtesë e indeksuar; jashtë menusë kryesore origjinale
+                      Stacione totale, marrës GNSS, skanerë 3D dhe nivele
                     </span>
                   </Link>
 
@@ -281,7 +281,7 @@ export function Navbar() {
                       <ExternalLink size={12} />
                     </span>
                     <span style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                      Lidhje e jashtme (përmbajtja nuk u verifikua në raport)
+                      Instrumente dhe pajisje për shitje
                     </span>
                   </a>
 
@@ -305,7 +305,7 @@ export function Navbar() {
                       <ExternalLink size={12} />
                     </span>
                     <span style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                      Material shtesë dhe modele 3D (përmbajtja e paverifikuar)
+                      Materiale dhe modele 3D të projekteve
                     </span>
                   </a>
                 </div>
@@ -445,10 +445,10 @@ export function Navbar() {
                         fontWeight: 500,
                       }}
                     >
-                      Topcon (Katalog shtesë)
+                      Produkte Topcon
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--ec-muted)' }}>
-                      Faqe e indeksuar jashtë menusë kryesore
+                      Stacione totale, GNSS, skanerë 3D
                     </div>
                   </div>
                 </Link>

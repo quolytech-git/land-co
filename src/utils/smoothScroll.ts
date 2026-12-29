@@ -1,9 +1,6 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-/** Space kept above anchor targets so the sticky navbar doesn't cover them. */
-export const NAV_SCROLL_OFFSET = 96;
-
 let lenis: Lenis | null = null;
 
 /**
@@ -41,7 +38,7 @@ export function scrollToElement(target: Element) {
   const instance = getLenis();
   if (instance) {
     instance.scrollTo(target as HTMLElement, {
-      offset: -NAV_SCROLL_OFFSET,
+      // Lenis already applies the CSS scroll-padding-top that clears the navbar.
       duration: 1.1,
     });
   } else {

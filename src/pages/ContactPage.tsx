@@ -1,6 +1,5 @@
 import { type FormEvent, useState } from 'react';
 import {
-  AlertTriangle,
   Clock,
   ExternalLink,
   Mail,
@@ -11,7 +10,7 @@ import { MEDIA } from '../data/media';
 import {
   COMPANY_INFO,
   EXTERNAL_LINKS,
-  GOOGLE_MAPS_HOURS,
+  OPENING_HOURS,
 } from '../data/landcoData';
 import { usePageMeta } from '../utils/usePageMeta';
 import { EyebrowBadge } from '../components/EyebrowBadge';
@@ -41,7 +40,7 @@ const INITIAL_CONTACT: ContactFormState = {
 export function ContactPage() {
   usePageMeta(
     'Kontakt & Vendndodhja | Land & Co sh.p.k.',
-    `${COMPANY_INFO.mapsAddress} • Tel: ${COMPANY_INFO.phone} • Email: ${COMPANY_INFO.email}`
+    `${COMPANY_INFO.address} • Tel: ${COMPANY_INFO.phone} • Email: ${COMPANY_INFO.email}`
   );
 
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT);
@@ -77,7 +76,7 @@ export function ContactPage() {
           <Reveal>
             <div className="ec-contact-info-card">
               <img
-                src={MEDIA.fieldConsultation}
+                src={MEDIA.civilEngineeringRoad}
                 alt="Land & Co kontakt dhe vendndodhje në Tiranë"
                 className="ec-subhero__bg"
               />
@@ -92,17 +91,17 @@ export function ContactPage() {
                   gap: 16,
                 }}
               >
-                <EyebrowBadge label="KONTAKT DHE GOOGLE MAPS" tone="dark" dot="lime" trigger="mount" />
+                <EyebrowBadge label="KONTAKT" tone="dark" dot="lime" trigger="mount" />
                 <TwoToneHeading
                   as="h1"
                   lead="Kontaktet dhe"
-                  muted="vendndodhja zyrtare"
+                  muted="vendndodhja jonë"
                   italicWord="vendndodhja"
                   tone="dark"
                   trigger="mount"
                 />
                 <p style={{ color: 'var(--ec-white-82)', maxWidth: 460 }}>
-                  {COMPANY_INFO.legalName} &bull; {COMPANY_INFO.mapsCategory}
+                  Na telefononi, na shkruani ose na vizitoni në zyrën tonë në Tiranë.
                 </p>
               </div>
 
@@ -150,22 +149,10 @@ export function ContactPage() {
                     <MapPin size={17} />
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13.5 }}>
-                    <div>
-                      <strong style={{ color: 'var(--ec-lime)' }}>Google Maps:</strong>{' '}
-                      {COMPANY_INFO.mapsAddress}
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--ec-white-muted)' }}>Faqja Kontakt:</strong>{' '}
-                      {COMPANY_INFO.contactPageAddress}
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--ec-white-muted)' }}>Footer:</strong>{' '}
-                      {COMPANY_INFO.footerAddress}
-                    </div>
                     <div style={{ fontSize: 12, color: 'var(--ec-white-muted)' }}>
-                      Koordinatat: {COMPANY_INFO.coordinates} • Plus Code:{' '}
-                      {COMPANY_INFO.plusCode}
+                      Adresa
                     </div>
+                    <div>{COMPANY_INFO.address}</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 4 }}>
                       <a
                         href={EXTERNAL_LINKS.googleMapsFull}
@@ -180,71 +167,30 @@ export function ContactPage() {
                           fontSize: 13,
                         }}
                       >
-                        <span>Hap Google Maps (Lidhja e plotë)</span>
-                        <ExternalLink size={12} />
-                      </a>
-                      <a
-                        href={EXTERNAL_LINKS.googleMapsShort}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 5,
-                          color: 'var(--ec-white-82)',
-                          textDecoration: 'underline',
-                          fontSize: 13,
-                        }}
-                      >
-                        <span>goo.gl/maps</span>
+                        <span>Hap në Google Maps</span>
                         <ExternalLink size={12} />
                       </a>
                     </div>
                   </div>
                 </div>
 
-                {/* Orari i listimit Google Maps */}
+                {/* Orari */}
                 <div className="ec-contact-info-row ec-glass-dark" style={{ alignItems: 'flex-start' }}>
                   <span className="ec-contact-info-icon">
                     <Clock size={17} />
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5 }}>
                     <div style={{ fontSize: 12, color: 'var(--ec-white-muted)' }}>
-                      Orari i listimit Google Maps
+                      Orari
                     </div>
-                    {GOOGLE_MAPS_HOURS.map((row) => (
+                    {OPENING_HOURS.map((row) => (
                       <div
                         key={row.day}
-                        style={{
-                          color: row.flagged
-                            ? 'var(--ec-lime)'
-                            : 'var(--ec-white)',
-                        }}
+                        style={{ color: 'var(--ec-white)' }}
                       >
                         <strong>{row.day}:</strong> {row.hours}
                       </div>
                     ))}
-                  </div>
-                </div>
-
-                {/* Address Conflict Flag */}
-                <div
-                  style={{
-                    padding: '14px 16px',
-                    borderRadius: 16,
-                    backgroundColor: 'rgba(200, 241, 105, 0.14)',
-                    border: '1px solid rgba(200, 241, 105, 0.34)',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: 10,
-                    fontSize: 13,
-                    lineHeight: 1.5,
-                    color: 'var(--ec-white)',
-                  }}
-                >
-                  <AlertTriangle size={17} color="#c8f169" style={{ flexShrink: 0, marginTop: 2 }} />
-                  <div>
-                    {COMPANY_INFO.addressConflictNote} {COMPANY_INFO.mapsRatingNote}
                   </div>
                 </div>
               </div>
@@ -258,8 +204,7 @@ export function ContactPage() {
                 <EyebrowBadge label="FORMULARI I KONTAKTIT" tone="light" dot="ink" />
                 <h3 style={{ color: 'var(--ec-ink)' }}>Dërgoni mesazhin tuaj</h3>
                 <p style={{ fontSize: 13, color: 'var(--ec-muted)' }}>
-                  Fushat e detyrueshme sipas faqes Kontakt: Emri*, Mbiemri*,
-                  Email*, Telefon*.
+                  Fushat e shënuara me * janë të detyrueshme.
                 </p>
               </div>
 
@@ -274,14 +219,13 @@ export function ContactPage() {
                     gap: 14,
                   }}
                 >
-                  <EyebrowBadge label="MESAZHI U PËRGATIT" tone="light" dot="ink" />
+                  <EyebrowBadge label="MESAZHI U DËRGUA" tone="light" dot="ink" />
                   <h4 style={{ color: 'var(--ec-ink)' }}>
                     Faleminderit, {form.emri} {form.mbiemri}.
                   </h4>
                   <p style={{ fontSize: 14 }}>
-                    Të dhënat e kontaktit ({form.email} • {form.telefon}) u
-                    regjistruan në ndërfaqe. Për konfirmim të menjëhershëm me
-                    kompaninë përdorni{' '}
+                    Do t'ju përgjigjemi së shpejti në {form.email}. Për çështje
+                    urgjente na kontaktoni në{' '}
                     <a
                       href={COMPANY_INFO.emailHref}
                       style={{ textDecoration: 'underline', fontWeight: 600 }}
@@ -299,7 +243,7 @@ export function ContactPage() {
                   </p>
                   <div>
                     <PillButton
-                      label="Fshi / Dërgo përsëri"
+                      label="Dërgo një mesazh tjetër"
                       onClick={handleReset}
                       variant="dark"
                     />

@@ -1,6 +1,7 @@
 /* Trust Logo Marquee */
 .ec-marquee-section {
-  padding: 28px 0 12px;
+  padding-top: 28px;
+  padding-bottom: 12px;
 }
 
 .ec-marquee-bar {
@@ -45,6 +46,8 @@
   align-items: center;
   width: max-content;
   gap: 14px;
+  /* Matches the gap, so -50% is exactly one full set and the loop is seamless. */
+  padding-right: 14px;
   list-style: none;
   animation: ec-marquee-scroll 28s linear infinite;
 }
