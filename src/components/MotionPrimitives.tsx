@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
 
 export const FRAMER_EASE: [number, number, number, number] = [0.44, 0, 0.56, 1];

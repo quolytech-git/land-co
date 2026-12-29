@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import { GlassFeatureHighlight } from '../data/siteData';
+import type { ReactNode } from 'react';
+import type { GlassFeatureHighlight } from '../data/siteData';
 import { EyebrowBadge } from './EyebrowBadge';
 import './ui.css';
 
