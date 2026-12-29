@@ -26,6 +26,8 @@
   --ec-stone-hover: var(--token-ZlKvDO_yT);
   --ec-dark: var(--token-LNnDfp1n2);
   --ec-dark-elevated: var(--token-L3Jta3x8j);
+  --ec-forest: #1f3d2e;
+  --ec-sage: #e8eae1;
   --ec-border-light: var(--token-omZXAAxSa);
   --ec-border-dark: var(--token-bhUQXWQkJ);
   --ec-lime: var(--token-u0l9gMx4y);
@@ -34,6 +36,7 @@
   /* Typography */
   --font-display: 'InterDisplay', 'Inter Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 
   /* Motion */
   --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
