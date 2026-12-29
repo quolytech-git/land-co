@@ -5,6 +5,8 @@ import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
 import { CheckList } from '../components/CheckList';
 import { CtaBanner } from '../components/CtaBanner';
+import { CharBlurReveal } from '../components/TextAnimations';
+import { PrinciplesAccordion } from '../components/PrinciplesAccordion';
 import {
   PageShell,
   Reveal,
@@ -28,7 +30,7 @@ export function AboutPage() {
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="ABOUT ECOVANTA" tone="dark" dot="lime" />
+            <EyebrowBadge label="ABOUT ECOVANTA" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
               <span>Austin, Texas</span>
@@ -40,14 +42,20 @@ export function AboutPage() {
               as="h1"
               lead="A Clearer Path"
               muted="to Clean Energy"
+              italicWord="Clearer"
               tone="dark"
+              trigger="mount"
             />
             <div className="ec-subhero__right">
-              <p className="ec-subhero__desc">
-                Ecovanta brings thoughtful solar engineering, honest assessments,
-                and attentive installation guidance to homeowners and businesses
-                ready to take control of their energy future.
-              </p>
+              <CharBlurReveal
+                as="p"
+                text="Ecovanta brings thoughtful solar engineering, honest assessments, and attentive installation guidance to homeowners and businesses ready to take control of their energy future."
+                className="ec-subhero__desc"
+                trigger="mount"
+                delay={0.2}
+                slideY={8}
+                staggerMs={8}
+              />
               <PillButton
                 label="Talk to Our Team"
                 to="/contact"
@@ -226,7 +234,10 @@ export function AboutPage() {
         </Reveal>
       </section>
 
-      {/* 5. NEXT STEPS CTA BANNER */}
+      {/* 5. PRINCIPLES ACCORDION */}
+      <PrinciplesAccordion />
+
+      {/* 6. NEXT STEPS CTA BANNER */}
       <CtaBanner
         image={MEDIA.heroHome}
         eyebrow="NEXT STEPS"

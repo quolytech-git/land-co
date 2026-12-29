@@ -5,6 +5,8 @@ import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
 import { CheckList } from '../components/CheckList';
 import { CtaBanner } from '../components/CtaBanner';
+import { CharBlurReveal } from '../components/TextAnimations';
+import { StaircaseTimeline } from '../components/StaircaseTimeline';
 import { PageShell, Reveal } from '../components/MotionPrimitives';
 import './HomePage.css';
 import './Subpages.css';
@@ -23,7 +25,7 @@ export function ServicesPage() {
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="OUR SERVICES" tone="dark" dot="lime" />
+            <EyebrowBadge label="OUR SERVICES" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
               <span>Residential · Commercial · Storage</span>
@@ -35,14 +37,20 @@ export function ServicesPage() {
               as="h1"
               lead="Solar Services for Homes,"
               muted="Businesses, and Growing Energy Needs"
+              italicWord="Growing"
               tone="dark"
+              trigger="mount"
             />
             <div className="ec-subhero__right">
-              <p className="ec-subhero__desc">
-                Whether you are exploring rooftop solar for the first time,
-                upgrading commercial facilities, or adding battery backup, we
-                tailor every plan to your property.
-              </p>
+              <CharBlurReveal
+                as="p"
+                text="Whether you are exploring rooftop solar for the first time, upgrading commercial facilities, or adding battery backup, we tailor every plan to your property."
+                className="ec-subhero__desc"
+                trigger="mount"
+                delay={0.2}
+                slideY={8}
+                staggerMs={8}
+              />
               <PillButton
                 label="Request a Consultation"
                 to="/contact"
@@ -157,7 +165,10 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* 3. NOT SURE YET CTA BANNER */}
+      {/* 3. THIRTY-DAY STAIRCASE TIMELINE */}
+      <StaircaseTimeline />
+
+      {/* 4. NOT SURE YET CTA BANNER */}
       <CtaBanner
         image={MEDIA.smartHomeSolar}
         eyebrow="NOT SURE YET"

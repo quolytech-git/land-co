@@ -5,6 +5,7 @@ import { BLOG_ARTICLES, BLOG_TOPICS } from '../data/blogData';
 import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
+import { CharBlurReveal } from '../components/TextAnimations';
 import {
   PageShell,
   Reveal,
@@ -50,6 +51,7 @@ export function BlogPage() {
               label="THE ECOVANTA JOURNAL"
               tone="dark"
               dot="lime"
+              trigger="mount"
             />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
@@ -62,14 +64,20 @@ export function BlogPage() {
               as="h1"
               lead="Clear Answers"
               muted="for Your Solar Journey"
+              italicWord="Answers"
               tone="dark"
+              trigger="mount"
             />
             <div className="ec-subhero__right">
-              <p className="ec-subhero__desc">
-                Practical guides on roof readiness, battery storage, reading
-                proposals, and choosing the right solar timeline for your
-                property.
-              </p>
+              <CharBlurReveal
+                as="p"
+                text="Practical guides on roof readiness, battery storage, reading proposals, and choosing the right solar timeline for your property."
+                className="ec-subhero__desc"
+                trigger="mount"
+                delay={0.2}
+                slideY={8}
+                staggerMs={8}
+              />
               <PillButton
                 label="Browse Articles"
                 href="#articles"

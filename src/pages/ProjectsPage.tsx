@@ -6,6 +6,7 @@ import { EyebrowBadge } from '../components/EyebrowBadge';
 import { TwoToneHeading } from '../components/TwoToneHeading';
 import { PillButton } from '../components/PillButton';
 import { CtaBanner } from '../components/CtaBanner';
+import { CharBlurReveal } from '../components/TextAnimations';
 import {
   PageShell,
   Reveal,
@@ -44,7 +45,7 @@ export function ProjectsPage() {
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="OUR PROJECTS" tone="dark" dot="lime" />
+            <EyebrowBadge label="OUR PROJECTS" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
               <span>500+ Projects Planned</span>
@@ -56,13 +57,20 @@ export function ProjectsPage() {
               as="h1"
               lead="Explore Solar"
               muted="Possibilities"
+              italicWord="Possibilities"
               tone="dark"
+              trigger="mount"
             />
             <div className="ec-subhero__right">
-              <p className="ec-subhero__desc">
-                See how homes, commercial warehouses, and hybrid battery systems
-                come together across varied roof types and open land.
-              </p>
+              <CharBlurReveal
+                as="p"
+                text="See how homes, commercial warehouses, and hybrid battery systems come together across varied roof types and open land."
+                className="ec-subhero__desc"
+                trigger="mount"
+                delay={0.2}
+                slideY={8}
+                staggerMs={8}
+              />
               <PillButton
                 label="Discuss Your Project"
                 to="/contact"

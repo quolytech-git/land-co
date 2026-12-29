@@ -10,6 +10,8 @@ import { PillButton } from '../components/PillButton';
 import { CheckList } from '../components/CheckList';
 import { AccordionList } from '../components/AccordionList';
 import { CtaBanner } from '../components/CtaBanner';
+import { CharBlurReveal } from '../components/TextAnimations';
+import { ImpactShowcase } from '../components/ImpactShowcase';
 import {
   PageShell,
   Reveal,
@@ -33,7 +35,7 @@ export function PricingPage() {
           <div className="ec-subhero__scrim" />
 
           <div className="ec-subhero__top">
-            <EyebrowBadge label="SOLAR PLANNING" tone="dark" dot="lime" />
+            <EyebrowBadge label="SOLAR PLANNING" tone="dark" dot="lime" trigger="mount" />
             <span className="ec-glass-chip ec-glass-frost">
               <span className="ec-pulse-dot" />
               <span>Itemized, Transparent Proposals</span>
@@ -45,14 +47,20 @@ export function PricingPage() {
               as="h1"
               lead="Understand the Investment"
               muted="Before You Commit"
+              italicWord="Investment"
               tone="dark"
+              trigger="mount"
             />
             <div className="ec-subhero__right">
-              <p className="ec-subhero__desc">
-                Every property is different. We break down equipment, electrical
-                work, permitting, and optional storage so you can compare clear
-                numbers comfortably.
-              </p>
+              <CharBlurReveal
+                as="p"
+                text="Every property is different. We break down equipment, electrical work, permitting, and optional storage so you can compare clear numbers comfortably."
+                className="ec-subhero__desc"
+                trigger="mount"
+                delay={0.2}
+                slideY={8}
+                staggerMs={8}
+              />
               <PillButton
                 label="Request a Quote"
                 to="/contact"
@@ -259,7 +267,10 @@ export function PricingPage() {
         </div>
       </section>
 
-      {/* 5. GET YOUR QUOTE CTA BANNER */}
+      {/* 5. INTERACTIVE IMPACT SHOWCASE */}
+      <ImpactShowcase />
+
+      {/* 6. GET YOUR QUOTE CTA BANNER */}
       <CtaBanner
         image={MEDIA.solarInsightCard}
         eyebrow="GET YOUR QUOTE"
