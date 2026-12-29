@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, EXTERNAL_LINKS, NAV_LINKS } from '../data/landcoData';
 import { LogoMark } from './LogoMark';
 import { PillButton } from './PillButton';
@@ -120,16 +120,6 @@ export function Footer() {
 
           <div className="ec-footer-socials">
             <a
-              href={EXTERNAL_LINKS.portal}
-              target="_blank"
-              rel="noreferrer"
-              className="ec-social-btn"
-              title="Portali web2.landcoal.com (përmbajtja nuk u verifikua)"
-              aria-label="Portali i kompanisë"
-            >
-              <ExternalLink size={15} />
-            </a>
-            <a
               href={EXTERNAL_LINKS.facebook}
               target="_blank"
               rel="noreferrer"
@@ -162,33 +152,9 @@ export function Footer() {
 
       <div className="ec-subfooter">
         <span>
-          {COMPANY_INFO.legalName} &bull; Faqja zyrtare:{' '}
-          <a
-            href={EXTERNAL_LINKS.officialSite}
-            target="_blank"
-            rel="noreferrer"
-            style={{ textDecoration: 'underline' }}
-          >
-            landcoal.com
-          </a>
+          &copy; {COMPANY_INFO.legalName}
         </span>
         <div className="ec-subfooter__legal">
-          <a
-            href={EXTERNAL_LINKS.shop}
-            target="_blank"
-            rel="noreferrer"
-            title="Përmbajtja e dyqanit nuk ishte e aksesueshme gjatë dokumentimit"
-          >
-            Dyqani (shop.landcoal.com)
-          </a>
-          <a
-            href={EXTERNAL_LINKS.portal}
-            target="_blank"
-            rel="noreferrer"
-            title="Përmbajtja e portalit nuk u verifikua"
-          >
-            Portali (web2.landcoal.com)
-          </a>
           <Link to="/kontakt">Kontakt &amp; Adresa</Link>
         </div>
       </div>
