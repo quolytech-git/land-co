@@ -11,6 +11,11 @@ import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import {
+  getLenis,
+  scrollToElement,
+  scrollToTop,
+} from './utils/smoothScroll';
 
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
@@ -42,18 +47,36 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
-function ScrollToTop() {
+function ScrollManager() {
   const { pathname, hash } = useLocation();
 
+  // Start smooth scrolling once for the whole app.
   useEffect(() => {
-    if (hash) {
-      const target = document.querySelector(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+    getLenis();
+  }, []);
+
+  useEffect(() => {
+    if (!hash) {
+      scrollToTop();
+      return;
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+
+    // Lazy-loaded pages may not have rendered the anchor yet: look for it
+    // for a short while before giving up and going to the top.
+    let frame = 0;
+    let tries = 0;
+    const find = () => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) {
+        scrollToElement(target);
+      } else if (tries++ < 90) {
+        frame = requestAnimationFrame(find);
+      } else {
+        scrollToTop();
+      }
+    };
+    find();
+    return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
   return null;
@@ -105,7 +128,7 @@ export function App() {
     <BrowserRouter>
       <LoadingScreen />
       <ScrollProgressBar />
-      <ScrollToTop />
+      <ScrollManager />
       <Navbar />
       <main>
         <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>

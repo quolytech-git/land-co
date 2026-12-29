@@ -7,7 +7,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Smooth scrolling is handled by Lenis (src/utils/smoothScroll.ts). */
+  scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
   background-color: var(--ec-bg);
   color: var(--ec-ink);
   font-family: var(--font-sans);

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EyebrowBadge } from './EyebrowBadge';
 import { LogoMark } from './LogoMark';
+import { lockScroll, unlockScroll } from '../utils/smoothScroll';
 import './LoadingScreen.css';
 
 interface LoadingScreenProps {
@@ -28,7 +29,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       return () => window.clearTimeout(t);
     }
 
-    document.body.style.overflow = 'hidden';
+    lockScroll();
     const start = performance.now();
     const duration = 1450;
     let raf = 0;
@@ -45,7 +46,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       } else {
         window.setTimeout(() => {
           setVisible(false);
-          document.body.style.overflow = '';
+          unlockScroll();
           onComplete?.();
         }, 260);
       }
@@ -54,7 +55,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      document.body.style.overflow = '';
+      unlockScroll();
     };
   }, [prefersReduced, onComplete]);
 
